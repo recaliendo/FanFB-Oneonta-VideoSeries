@@ -144,3 +144,16 @@ Respond concisely with:
 - Any intentional departure from the references, assumptions, unverified audio/animation/data, or remaining limitations.
 
 Do not ask for unnecessary approvals for routine creative decisions. For sensitive publication, unavailable reference assets, or factual gaps that would materially change the episode, ask a focused question rather than inventing a result. All ordinary design, comedy and engineering choices may be made autonomously within the established style.
+
+## 8. Current repository bootstrap — December 20, 2026
+
+The approved originals are now maintained at `assets/references/Oneonta_Playoffs_Ricky_Flamboyant_Edition.mp4` and `assets/references/Shut_Up_Lyle_Corrected.mp4`. Consult the [reference manifest](assets/references/README.md) for the technical metadata and byte-level checksums.
+
+- [Project scope and purpose](docs/PROJECT_SCOPE.md)
+- [Brand, tone and visual style guide](assets/brand/BRAND_GUIDE.md)
+- [Episode and reference index](docs/EPISODE_INDEX.md)
+- [2026 season results and playoff bracket](data/2026/Oneonta_2026_Season_Results_and_Playoff_Bracket.md)
+- [2026 record book](data/2026/Oneonta_2026_Record_Book.md)
+
+Richard explicitly authorized public upload of those two original reference renders and two league data Markdown snapshots on December 20, 2026. This specific authorization supersedes the original snapshots' earlier publication-status note, but does not waive the public/private restrictions for future private league content or additional likeness/voice assets. Treat the December 20 data as historical, not a live feed. Verify newer inputs before any new episode.
+
