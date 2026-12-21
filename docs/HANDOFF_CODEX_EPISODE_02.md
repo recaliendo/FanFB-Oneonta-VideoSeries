@@ -9,7 +9,7 @@ This replaces the Dec 20 handoff. Read [AGENTS.md](../AGENTS.md), the [quality a
 |---|---|
 | Script and graphics | Final on main. The narration is **Ricky's own recorded performance** (60 lines, [revision_v03.md](../episodes/2026-W15-regular-season-recap-wildcard-live/revision_v03.md)). Graphics show the Dec 21 snapshot (before MNF): James 163.34 vs Jay 124.62 FINAL; Nick 111.30 vs Scott 109.38, MNF pending. |
 | Audio | **Fixed and tested** (PRs 17, 18). The narration is built, but Ricky has not yet signed off on the B clip. |
-| Face / host | v02 rejected. Selected path 1(b) below. Use real footage with the fixed v03 voice. |
+| Face / host | v02 rejected. **Dec 21, 8:18 AM ET: Ricky chose "Stay with the photo" (option 3), superseding the 3:50 AM camera plan.** Build the v01-recipe photo host, pass the host_qa gate, and get Ricky's approval on a 15 s A/B before the full render. The camera workflow below stays available if he changes his mind. |
 | Episode render, QA, final MP4 | Not started for v03. The v01 MP4 (cloned voice) exists locally but is superseded. |
 
 ## Hard rules (from Ricky)
@@ -45,7 +45,7 @@ This replaces the Dec 20 handoff. Read [AGENTS.md](../AGENTS.md), the [quality a
 
 Caption corrections from Ricky are already applied: L14 is "Jay gave us the lowest points scored week with 58.38 during Week 9." and L29 is "And yours truly lost by two hundredths of a point."
 
-## Camera decision · option 1(b)
+## Camera workflow (option 1(b), superseded by the photo decision at 8:18 AM)
 
 Use [the local prompter](../README.md#episode-02-status) for the full read. Match the 60 lines of the existing take. The page checks the WAV fingerprint, alignment, text and sample count locally. Silent rehearsal has estimated timings only. Keep the new camera mic as a guide for syncing the footage line by line. Do not synthesize facial motion or replace the narration.
 
