@@ -1,84 +1,114 @@
-# Episode 02 production handoff · December 20, 2026
+# Episode 02 handoff to Codex · Dec 21, 2026, 3:10 AM ET
 
-**Owner update for the next sample.** Follow the [landmark replacement procedure](FACE_LANDMARKS.md) before running the host pipeline. The previous approval only covers the earlier take. Replace the restricted detector and dense landmark weights in every active stage, show the new 15-second sample locally, and wait for approval before the full render.
+This replaces the Dec 20 handoff. Read [AGENTS.md](../AGENTS.md), the [quality audit](AUDIT_EPISODE_02.md) and the
+[production brief](../episodes/2026-W15-regular-season-recap-wildcard-live/CODEX_PRODUCTION_PROMPT.md), in that order.
 
-**Superseded Dec 21, 2026 ET.** Ricky chose to keep the approved InsightFace-based take rather than wait for a replacement sample. The full host and the v01 episode are rendered; see the [Episode 02 final QA](../episodes/2026-W15-regular-season-recap-wildcard-live/QA.md). The landmark replacement is still required before any monetisation.
+## Where things stand
 
-
-Read [AGENTS.md](../AGENTS.md), the [architecture log](ARCHITECTURE.md) and the [governing production brief](../episodes/2026-W15-regular-season-recap-wildcard-live/CODEX_PRODUCTION_PROMPT.md) in that order.
+| Area | State |
+|---|---|
+| Script and graphics | Final on main. The narration is **Ricky's own recorded performance** (60 lines, [revision_v03.md](../episodes/2026-W15-regular-season-recap-wildcard-live/revision_v03.md)). Graphics show the Dec 21 snapshot (before MNF): James 163.34 vs Jay 124.62 FINAL; Nick 111.30 vs Scott 109.38, MNF pending. |
+| Audio | **Fixed and tested** (PRs 17, 18). The narration is built, but Ricky has not yet signed off on the B clip. |
+| Face / host | **Rejected** (v02 15 s sample). Root causes are known. A **direction decision is pending from Ricky** (see below). |
+| Episode render, QA, final MP4 | Not started for v03. The v01 MP4 (cloned voice) exists locally but is superseded. |
 
 ## Hard rules (from Ricky)
 
-- **Free, open-source tools only.** No HeyGen, ElevenLabs, paid cloud GPU, or any upload of Ricky's face or voice.
-- **Repo is public.** Photos, crest, voice and face media stay in gitignored `private/`. Never commit them.
-- Never use `Lyle 2.JPG` or `Lemdaddy 1.JPEG` (explicit composites). Strip EXIF/GPS. The child in the Ricky photo stays masked (already done in the cleaned copy).
-- Wav2Lip is banned by the brief. Don't use CodeFormer (non-commercial license).
-- Keep the AI-likeness label (`fanfb/templates.py: disclosure`, end slate line). Don't fake QA or sync scores.
-- Ricky merges PRs quickly; keep each push tested and self-contained.
+- **Free, open-source tools only.** No HeyGen, ElevenLabs, or paid APIs. The RunPod Pod below is Ricky's own and approved for GPU work.
+- **Repo is public.** Recordings, photos, crest, voice and face media stay in gitignored `private/`. Never commit them.
+- **GitHub-first:** the repo is the source of truth. Commit and push regularly, merge validated work, and never force-push. No OneDrive syncing or backups, and no redundant local copies.
+- Never use `Lyle 2.JPG` or `Lemdaddy 1.JPEG`. Strip EXIF/GPS. The child in the Ricky photo stays masked.
+- Wav2Lip is banned. Don't use CodeFormer. Keep the AI-likeness label. Never fake QA or SyncNet numbers.
+- **Never include the "oven" line** from Ricky's take, in any form. It is cut and stays cut.
+- InsightFace detector weights are non-commercial. That is fine for the private league, but they must be swapped ([FACE_LANDMARKS.md](FACE_LANDMARKS.md)) before any monetisation.
+- **No full render without a 15 s A/B that Ricky approves.** If a card tap contradicts his written words, hold and ask.
 
-## Confirmed on main
+## RunPod GPU Pod
 
-- [PR #5](https://github.com/recaliendo/FanFB-Oneonta-VideoSeries/pull/5) added the likeness disclosure and approved pronunciation. Keep the locked script, TTS spellings, graphics and timeline.
-- [PR #6](https://github.com/recaliendo/FanFB-Oneonta-VideoSeries/pull/6) merged the host framing fix. The host fills the 1080 × 1200 band above the lower third.
-- [PR #7](https://github.com/recaliendo/FanFB-Oneonta-VideoSeries/pull/7) added checks for truncated or offset footage, caption fit and preview labeling.
-- [PR #8](https://github.com/recaliendo/FanFB-Oneonta-VideoSeries/pull/8) added the offline worker and patch generator. Its merge does not install the patches on the production machine.
+- RTX A5000 24 GB, torch 2.8 cu129. It is reached only through its Jupyter REST API with [scripts/pod_run.py](../scripts/pod_run.py).
+- Set `JUPYTER_URL` and `JUPYTER_TOKEN` as **environment variables only**. Ricky has the values. Never write them to a file or commit them.
+- If the Pod is unreachable it may be stopped. Tell Ricky; don't create a new one.
+- It bills hourly. Tell Ricky when the GPU work is done so he can stop it. Report GPU evidence (nvidia-smi output or the torch device).
+- Private working folder on the Pod: `/workspace/fanfb_private/ricky_take/`. It holds `recording.m4a`, `rec48.wav`, `df_12.wav`, `transcript.json`, `narration.wav` and `narration.align.json`.
+- DeepFilterNet env: `/workspace/dfenv311` (Python 3.11, torch 2.0.1, deepfilternet 0.5.6).
 
-## Source comparison
+## Audio (done): how the narration is built
 
-At [main e31bc04](https://github.com/recaliendo/FanFB-Oneonta-VideoSeries/commit/e31bc04e2f737918981dcc883dab5984af8e37a3), all 54 tracked files matched the OneDrive project copy by byte size and OneDrive checksum after accounting for Windows line endings. Six older copies were updated and six missing files were added. The 16 handoff and export files stayed separate and unchanged. This comparison excludes the virtual environment and does not establish the state of the local production checkout.
+1. Transcribe the take (faster-whisper large-v3 on the Pod, word timestamps) into `private/take/transcript.json`.
+2. Denoise with DeepFilterNet 3 at `--atten-lim 12`, after prepending 2.8 s of the take's own room tone (DeepFilterNet gates the first ~2 s while it warms up). Then trim the pre-roll to get `private/take/df_12.wav`.
+3. Build the narration:
+   `python -m fanfb.performance --script episodes/2026-W15-regular-season-recap-wildcard-live/narration.yaml --recording private/take/df_12.wav --transcript private/take/transcript.json --out private/narration.wav`
+   - Output: 285.88 s, SHA-256 `3a1884db67d02cbc824b37f634737798c2901755fc56b96894f673b067d59746`.
+   - Lines that follow each other in the take play as one continuous span, which gives 4 spans in all. The cuts remove only a stray "James." pickup, the oven line, an aborted retake and the end noise.
+4. Mastering happens inside `fanfb.episode` (`voice.master_filter`): static gain, gentle peak compression and a −1.5 dBFS limiter, iterated to −16 LUFS. Measured: −16.2 LUFS, −1.5 dBFS peak, room tone −44.6 dBFS.
+5. Guards: `tests/test_audio.py` checks for gain riding, loudness and peak, no replayed audio, line timing within 1 ms, and no digital silence.
 
-## Inputs and evidence
+Caption corrections from Ricky are already applied: L14 is "Jay gave us the lowest points scored week with 58.38 during Week 9." and L29 is "And yours truly lost by two hundredths of a point."
 
-Use the local production checkout for rendering. The OneDrive project folder is a separate copy. Keep new face, voice and render inputs outside the synced source tree. Git ignore rules cannot control cloud synchronization.
+## Face: pending decision and the recipe for each option
 
-| Location relative to its root | Evidence and action |
-|---|---|
-| Local `private/narration.wav`, `private/narration.align.json`, `private/takes/L01.wav` through `L46.wav` | The owner reports a locked 201.59-second Chatterbox track. Check the files locally, including 48 kHz audio, sample count, line order and actual word timing. Preserve the approved track. |
-| Local `private/host/portrait.png` and `private/host/HOST_NOTES.md` | Verify the 720 × 792 portrait and compare the pinned host setup with the approved test. |
-| OneDrive `FanFB_handoff/host_v3_test/` | Earlier 15-second test, comparison versions, notes and six stills. The recommended GFPGAN 0.5 version and the two copies named `test_latentsync.mp4` share a SHA-256. Retain all versions. |
-| OneDrive `FanFB_handoff/photos_clean.zip` | Archive present. Check extraction, EXIF/GPS removal and masking locally before using the cleaned copies in `private/photos/`. Keep the originals out of the edit. |
-| OneDrive `exports/_draft_test.manifest.json` | Identifies the 20-second still-host draft. See [episode QA](../episodes/2026-W15-regular-season-recap-wildcard-live/QA.md). |
+Ricky has an open card with three options:
 
-The photo inventory lists Chad, Crest, EZ, Jay, Lyle, LyleJames, Nick, Rabbbb1, Rabbbb2, Ricky and Scott. The current edit needs Chad, Crest, EZ, Lyle, Rabbbb2 and Ricky. The older proof has its own source mapping in `assets.json`. The earlier scratch-voice cut was reported separately and was not part of the OneDrive comparison.
+1. **Film himself reading the script** (recommended). Phone video, head and shoulders, front-lit, hands away from the face. No AI on the face at all. Then either:
+   - (a) use his new audio, running the same steps 1–3 above on the new file with a new `narration.yaml` `src` map; or
+   - (b) keep the current take and sync the video to it by line.
 
-## Host settings for the comparison
+   Edit it as the A-roll, at 1080×1188 or 720×792 (both are accepted by `check_host`).
+2. **A 90 s base video plus lip sync.** Ricky films 90 s facing the camera. Loop or extend it to 285.88 s with natural cuts. Run LatentSync on the mouth only. This is LatentSync's intended video-to-video use.
+3. **Still photo.** Use the v01 recipe and nothing more:
+   - LivePortrait calm sway and blinks only. **No jaw drive, no smirk, no stress-keyed nods.**
+   - LatentSync 1.6 at 512 px on the native 720×792 portrait. **No Real-ESRGAN upscale.**
+   - Lower-face-only feathered composite back onto the sharp LivePortrait frame.
+   - GFPGAN v1.4 at 0.5 on the mouth only.
 
-1. **Head motion.** Run the pinned LivePortrait revision on the portrait with synthetic calm sway only: about ±3° yaw, under 2° pitch and roll, and a blink every 3–5 s. Do not drive it with the webcam sample: every part of it has a hand near the chin. Keep the output at 720×792, 25 fps.
-2. **Lips.** Run LatentSync 1.5 (bytedance; the weights are OpenRAIL++) with 25 steps, guidance 2.0, seed 1247 and DeepCache on. The earlier test notes report a 6.6 GB whole-GPU peak at these settings and 7.3 GB in a separate 20-step trial. Recheck memory with the replacement and use approximately 20-second chunks for the approved full run. Generate the motion track once for the whole clip, then chunk it, and crossfade the joins.
-3. **Composite.** Take only the lower face from LatentSync and lay it over the sharp LivePortrait frame, so the eyes stay sharp.
-4. **Mouth pass.** Run GFPGAN v1.4 at 0.5 strength on the mouth only.
-5. **Speed.** Expect about 31 s of processing per second of video, so the full 201.59 s takes about 1.7 h on the 4060.
-6. **Output.** Write `private/host/host.mp4`: 720×792, 25 fps CFR, H.264, frame count = round(201.59 × 25), in sync with `narration.wav` from frame 0.
-7. **Check it.** Confirm duration and frame count, A/V sync at the start, middle and end, and look for seams at each chunk boundary.
+The v02 regressions, as measured on Ricky's laptop with the same `host_qa.py`:
 
-Known weak spot: the mouth stays a little softer than the beard up close. Ricky accepted that.
+| Metric | v01 | v02 |
+|---|---|---|
+| Eye sharpness | 116.5 | 36.3 |
+| Mouth sharpness (× idle) | 0.48 | 0.32 |
+| Upper-face PSNR | 40.3 dB | 37.2 dB |
+| Mouth-height std | baseline | +75% |
 
-## Local checks before the sample
+The v02 mouth followed loudness instead of the sounds being made.
 
-Start in the local production checkout. Compare the branch and revision with GitHub. Preserve local changes. Confirm the available GPU and run the tests with the renderer environment active. Set up the separate landmark worker as documented before relying on the model test.
+**host_qa gate** (enforce it before showing Ricky anything):
 
-```powershell
-git status --short --branch
-git rev-parse HEAD
-nvidia-smi --query-gpu=name,memory.total,memory.free --format=csv
-python -X utf8 -m unittest discover -s tests -v
-```
+- eyes ≥ 0.9× source
+- mouth ≥ 0.45× idle
+- sync lag within ±1 frame with r ≥ 0.2
+- mouth-height std within 0.7–1.3× v01
+- upper-face PSNR ≥ 39 dB
+
+The GPU scripts (`host_qa.py`, the motion script, LatentSync notes, the composite and GFPGAN steps) are in `gpu/` once the laptop's PR lands. Check the PR list.
+
+## Local files (Ricky's laptop, `C:\Users\Richa\code\FanFB-Oneonta-VideoSeries`)
+
+- `private/host/portrait.png` (720×792)
+- `private/host/host.mp4` (v01, superseded)
+- `private/host/test_latentsync_GFPGAN05.mp4` (the approved v01 15 s test, used as the A/B reference)
+- `private/host/HOST_NOTES.md`
+- `private/photos/` (cleaned)
+- `exports/Episode_02_v02_host_sample_0025-0040.mp4` (rejected)
+- Webcam sample: `private/video audio sample.mp4`. Not usable as a base, because his hand is at his chin throughout.
 
 ## Remaining steps
 
-1. Verify the local inputs and GPU scripts. Complete the [replacement procedure](FACE_LANDMARKS.md) for cropping, lip sync, mouth compositing and QA. Check the 375-frame sample against the approved test on the same narration. Stop for owner review. Only after approval, render the full host track with the verified setup.
-2. Render the episode:
-   ```powershell
-   python -X utf8 -m fanfb.episode --episode episodes/2026-W15-regular-season-recap-wildcard-live `
-     --narration private/narration.wav --photos private/photos --host private/host/host.mp4 `
-     --output exports/Oneonta_Playoffs_After_Dark_Episode_02_2026_27_Recap_and_Wildcard_Update_v01.mp4
+1. Get Ricky's face decision. Build the 15 s A/B at 0:25–0:40 of the new narration, mastered: the v01 reference, the rejected v02 and the new version. Pass the host_qa gate, then show Ricky.
+2. After approval, render the full host at 285.88 s (7147 frames at 25 fps), in sync from frame 0.
+3. Render the episode:
    ```
-   The estimated duration is 3:24 including the tail. Preserve the approved pauses and measure the resulting export.
-3. Run QA:
-   - **Technical:** ffprobe must show 1080×1920, 25 fps, yuv420p, AAC 48 kHz stereo, and faststart. Loudness must be −16 LUFS ±1 with true peak at or below −1 dBTP.
-   - **Visual:** make a contact sheet and check it.
-   - **Facts:** check them against `snapshot.json`.
-   - **Sync:** report a SyncNet score only if you actually run SyncNet. Otherwise say it was not measured.
-   - **Write-up:** record the results in `episodes/.../QA.md`.
-   - **Human review:** ask Ricky to watch and listen.
-4. Commit the QA report, captions (SRT), manifest, and updates to `docs/EPISODE_INDEX.md` and the README. Do not commit the MP4 or any media. Then open a PR and assign it to `recaliendo`.
+   python -X utf8 -m fanfb.episode --episode episodes/2026-W15-regular-season-recap-wildcard-live \
+     --narration private/narration.wav --photos private/photos --host private/host/host.mp4 \
+     --output exports/Oneonta_Playoffs_After_Dark_Episode_02_2026_27_Recap_and_Wildcard_Update_v03.mp4
+   ```
+4. QA:
+   - 1080×1920, 25 fps, yuv420p, AAC 48 kHz stereo, faststart
+   - −16 ±1 LUFS, true peak ≤ −1 dBTP
+   - contact sheet; facts checked against `snapshot_2026-12-21.json`
+   - SyncNet only if actually run
+   - write the results to `QA.md`
+   - Ricky watches it
+5. Commit QA, SRT, manifest and the `EPISODE_INDEX.md` update (no media). Open a PR, merge it, and tell Ricky to stop the Pod.
+
+Run all tests with `python -m unittest discover -s tests` (28 run, 1 skipped, as of PR 18).
