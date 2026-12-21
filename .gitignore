@@ -1,5 +1,7 @@
 /exports/
 /private/
+/FanFB_handoff/
+/photos_clean.zip
 .env*
 *.wav
 *.mp4

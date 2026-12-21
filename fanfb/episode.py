@@ -1,7 +1,7 @@
 """Full-episode renderer: narration-timed edit of host A-roll, cutaways and captions.
 
   python -m fanfb.episode --episode episodes/<id> --narration private/narration.wav \
-      --photos private/photos [--host private/host.mp4] --output exports/<name>.mp4
+      --photos private/photos [--host private/host/host.mp4] --output exports/<name>.mp4
 
 --narration must have its .align.json beside it (fanfb.narration writes both).
 --host is the lip-synced presenter video rendered against that exact narration WAV.
