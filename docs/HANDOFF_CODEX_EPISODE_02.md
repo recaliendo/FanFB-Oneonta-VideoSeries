@@ -80,7 +80,9 @@ The v02 mouth followed loudness instead of the sounds being made.
 - mouth-height std within 0.7–1.3× v01
 - upper-face PSNR ≥ 39 dB
 
-The GPU scripts (`host_qa.py`, the motion script, LatentSync notes, the composite and GFPGAN steps) are in `gpu/` once the laptop's PR lands. Check the PR list.
+The GPU scripts are in [`gpu/`](../gpu/README.md) (PR 20). They include `host_qa.py`, `idle_synth.py` (v01 calm track), `talk_synth.py` (jaw drive off by default), `gfpgan_mouth.py`, `host_v3_full.py` (resumable full run) and `pod/ls_run.sh` (LatentSync 1.6 at 512). The README lists pinned commits and Pod gotchas.
+
+The 15 s A/B for the photo path has **not** been made yet. It failed at word alignment because `HF_HUB_ENABLE_HF_TRANSFER=1` is set on the Pod without the package installed. Unset it.
 
 ## Local files (Ricky's laptop, `C:\Users\Richa\code\FanFB-Oneonta-VideoSeries`)
 
@@ -91,6 +93,10 @@ The GPU scripts (`host_qa.py`, the motion script, LatentSync notes, the composit
 - `private/photos/` (cleaned)
 - `exports/Episode_02_v02_host_sample_0025-0040.mp4` (rejected)
 - Webcam sample: `private/video audio sample.mp4`. Not usable as a base, because his hand is at his chin throughout.
+- `private/narration.wav` on the laptop is the **old** cut (SHA `efc87fe5…`). Fetch the fixed pair from the Pod first.
+- GPU tools: `C:\Users\Richa\code\fanfb-gpu` (LatentSync, LivePortrait and GFPGAN venvs and weights).
+- On the Pod, `/workspace/fanfb_private/host/` holds the portrait, GFPGAN weights and the rejected sample's stages. `/workspace/tools/` holds LatentSync 1.6, LivePortrait and the HF cache.
+- **Privacy:** the Pod holds Ricky's face, voice and recording. When the episode is done, delete `/workspace/fanfb_private`, then tell Ricky to stop the Pod.
 
 ## Remaining steps
 
