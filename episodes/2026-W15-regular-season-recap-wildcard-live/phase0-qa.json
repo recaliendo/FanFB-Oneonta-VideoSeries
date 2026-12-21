@@ -1,0 +1,9 @@
+{
+  "sha256": "5507a4873087b9ef0c59df8b5f571f494eea77ae7bb2ad13b02e2b1b983be403",
+  "repeat_identical": true,
+  "decode_passes": 2,
+  "frames": 50,
+  "video": "1080x1920 H.264 yuv420p 25 fps",
+  "audio": "AAC stereo 48000 Hz 440 Hz tone",
+  "duration_s": 2
+}

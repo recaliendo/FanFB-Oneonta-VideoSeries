@@ -26,4 +26,6 @@ Study the actual files before producing a new episode; do not substitute a gener
 
 The repository is public. Richard explicitly approved publication of the two named reference renders and two Markdown snapshots, including their league data and recognizable likeness/voice, on December 20, 2026. This authorization is specific to those files, not blanket permission for future private material or new likeness/voice assets. The archival data files retain their original text; any earlier publication-status note reflects their pre-authorization state.
 
-**Status:** initial canon and season-data repository established. Episode 2 Codex execution prompt committed with Richard's explicit approval for public prompt text, including the dialogue and photo filenames. Implementation and rendering are pending; there is not yet a validated reusable renderer in this repository. New original photos, voice samples, and videos are not authorized for public upload merely by prompt approval.
+## Renderer status
+
+Read the [architecture and recovery audit](docs/ARCHITECTURE.md) and [runtime requirements](docs/DEPENDENCIES.md). Run `python scripts/smoke.py` to verify the local CPU encoder with a generated two-second fixture. Phase 0 passed. Episode 2 remains in production. Original photos, consent records, voice samples and new renders stay private.
