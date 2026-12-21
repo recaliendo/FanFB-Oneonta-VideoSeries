@@ -56,6 +56,10 @@ class Timeline(unittest.TestCase):
         for a, b, text in caps:
             self.assertLess(a, b)
             self.assertLessEqual(len(text), 70)
+            size, lines = T.caption_layout(tuple(text.split()))
+            self.assertEqual(' '.join(lines), text)
+            self.assertLessEqual(len(lines), 2)
+            self.assertTrue(all(T.font(size).getlength(line) <= 900 for line in lines))
 
     def test_graphics_facts_match_sources(self):
         f = FACTS

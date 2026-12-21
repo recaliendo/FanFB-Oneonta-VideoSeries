@@ -11,8 +11,10 @@ import argparse
 import json
 import re
 import subprocess
+import wave
 from datetime import datetime, timezone
 from decimal import Decimal as D
+from fractions import Fraction
 from pathlib import Path
 
 import yaml
@@ -28,9 +30,9 @@ STILL_REF = ROOT / 'assets/references/Oneonta_Playoffs_Ricky_Flamboyant_Edition.
 
 class Ctx:
     def __init__(self, ep, photos, align):
-        self.data = json.loads((ep / 'snapshot.json').read_text())
-        self.facts = json.loads((ep / 'graphics.json').read_text())
-        self.tl = yaml.safe_load((ep / 'timeline.yaml').read_text())
+        self.data = json.loads((ep / 'snapshot.json').read_text(encoding='utf-8'))
+        self.facts = json.loads((ep / 'graphics.json').read_text(encoding='utf-8'))
+        self.tl = yaml.safe_load((ep / 'timeline.yaml').read_text(encoding='utf-8'))
         self.snapshot_label = self.tl['snapshot_label']
         self.align = align
         self.lines = {l['id']: l for l in align['lines']}
@@ -113,6 +115,35 @@ def srt(caps):
 HOST_BAND = 1200   # y where the A-roll lower third starts
 
 
+def check_host(host, narration, align, limit=None):
+    """Check decoded host timestamps against the actual PCM clock, before encoding."""
+    with wave.open(str(narration), 'rb') as wav:
+        require(wav.getframerate() == 48000, 'Expected 48 kHz narration')
+        samples = wav.getnframes()
+    require(samples > 0 and abs(align['duration'] - samples / 48000) <= 0.001
+            and align.get('samples', samples) == samples, 'Narration and alignment disagree')
+    expected = round(Fraction(samples * FPS, 48000))
+    result = subprocess.run([
+        'ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_frames', '-show_streams',
+        '-show_entries', 'stream=codec_name,width,height,time_base,avg_frame_rate:frame=pts',
+        '-of', 'json', str(host)], capture_output=True, check=True)
+    require(not result.stderr.strip(), 'Host decode errors')
+    info = json.loads(result.stdout)
+    require(info.get('streams'), 'Missing host video stream')
+    stream = info['streams'][0]
+    require((stream['codec_name'], stream['width'], stream['height']) == ('h264', 720, 792),
+            'Expected H.264 host at 720x792')
+    frames = info['frames']
+    if limit is None:
+        require(len(frames) == expected, f'Expected {expected} host frames, found {len(frames)}')
+    else:
+        require(len(frames) >= min(expected, round(limit * FPS)), 'Host too short for preview')
+    tick = Fraction(stream['time_base'])
+    require(Fraction(stream['avg_frame_rate']) == FPS and all(
+        'pts' in frame and int(frame['pts']) * tick * FPS == i for i, frame in enumerate(frames)
+    ), 'Host must start at zero with continuous 25 fps timestamps')
+
+
 class HostReader:
     """Sequential frame source for the A-roll (video) or a still portrait (draft)."""
 
@@ -145,8 +176,7 @@ class HostReader:
         n = self.size[0] * self.size[1] * 3
         while self.idx < i:
             buf = self.proc.stdout.read(n)
-            if len(buf) < n:            # host shorter than narration: hold last frame
-                break
+            require(len(buf) == n, f'Host decode ended before frame {i}')
             self.cur = Image.frombytes('RGB', self.size, buf)
             self.idx += 1
         require(self.cur is not None, 'Host video has no frames')
@@ -156,12 +186,13 @@ class HostReader:
 def render(episode, narration, photos, output, host=None, limit=None):
     ep = Path(episode)
     narration = Path(narration)
-    align = json.loads(narration.with_suffix('.align.json').read_text())
+    align = json.loads(narration.with_suffix('.align.json').read_text(encoding='utf-8'))
     ctx = Ctx(ep, photos, align)
     duration = align['duration'] + 2.6          # end slate tail after the last line
     ctx.duration = duration
     frames_total = round(duration * FPS)
-    if limit:
+    if limit is not None:
+        require(round(limit * FPS) > 0, 'Preview must cover at least one frame')
         frames_total = min(frames_total, round(limit * FPS))
     shots = []
     for s in ctx.tl['shots']:
@@ -178,6 +209,10 @@ def render(episode, narration, photos, output, host=None, limit=None):
                 ctx.photo(key)
     overlays = [dict(o, _t0=ctx.at(o['from'], duration), _t1=ctx.at(o['to'], duration)) for o in ctx.tl['overlays']]
     caps = chunks(align)
+    for _, _, cue in caps:
+        T.caption_layout(tuple(cue.split()))
+    if host:
+        check_host(host, narration, align, limit)
     out = Path(output).resolve()
     require(out.is_relative_to(ROOT / 'exports') and out.suffix == '.mp4', 'Use exports/<name>.mp4')
     require(not out.exists(), 'Choose a fresh version')
@@ -258,7 +293,7 @@ def render(episode, narration, photos, output, host=None, limit=None):
     out.with_suffix('.srt').write_text(srt(caps), encoding='utf-8')
     manifest = dict(
         created_utc=datetime.now(timezone.utc).isoformat(), file=out.name, sha256=digest(out),
-        status='DRAFT (still host)' if draft else 'candidate', frames=frames_total, fps=FPS,
+        status='DRAFT (still host)' if draft else ('preview' if limit else 'candidate'), frames=frames_total, fps=FPS,
         size=[T.W, T.H], narration=dict(file=narration.name, sha256=digest(narration), voice=align.get('voice')),
         host=dict(file=Path(host).name, sha256=digest(host)) if host else 'still portrait from approved reference',
         photos={k: digest(v) for k, v in ctx.photo_files.items()},
