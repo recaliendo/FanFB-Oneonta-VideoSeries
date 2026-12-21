@@ -1,0 +1,51 @@
+{
+  "source": "Yahoo matchup screens supplied by Ricky in the production thread",
+  "date": "2026-12-21T02:00:00-05:00",
+  "timezone": "America/New_York",
+  "status": "Sunday games final; Monday Night Football (NE at KC) pending. James vs Jay is final. Nick vs Scott is not final.",
+  "wildcard": [
+    {
+      "name": "Nick",
+      "actual": "111.30",
+      "projection": "111.30",
+      "orig_projection": "146.28",
+      "odds": 3,
+      "remaining": [],
+      "final": false
+    },
+    {
+      "name": "Scott",
+      "actual": "109.38",
+      "projection": "131.11",
+      "orig_projection": "140.66",
+      "odds": 97,
+      "remaining": [
+        "Mahomes"
+      ],
+      "final": false
+    },
+    {
+      "name": "James",
+      "actual": "163.34",
+      "projection": "163.34",
+      "orig_projection": "162.27",
+      "odds": 100,
+      "remaining": [],
+      "final": true
+    },
+    {
+      "name": "Jay",
+      "actual": "124.62",
+      "projection": "124.62",
+      "orig_projection": "141.98",
+      "odds": 0,
+      "remaining": [],
+      "final": true
+    }
+  ],
+  "mahomes_projection": "21.73",
+  "picks": [
+    "Scott",
+    "James"
+  ]
+}

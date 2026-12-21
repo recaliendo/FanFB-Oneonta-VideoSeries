@@ -14,6 +14,7 @@ E = Path('episodes/2026-W15-regular-season-recap-wildcard-live')
 NARR = yaml.safe_load((E / 'narration.yaml').read_text())
 FACTS = json.loads((E / 'graphics.json').read_text())
 PROMPT = (E / 'CODEX_PRODUCTION_PROMPT.md').read_text()
+REVISION = (E / 'revision_v02.md').read_text()
 RESULTS = next(Path('data/2026').glob('*Results*')).read_text()
 BOOK = next(Path('data/2026').glob('*Book*')).read_text()
 
@@ -33,7 +34,10 @@ def fake_align():
 
 class Timeline(unittest.TestCase):
     def test_narration_is_locked_dialogue(self):
-        locked = re.findall(r'\*\*Narration \(verbatim\):\*\*\n\n“(.*?)”\n', PROMPT, re.S)
+        block = r'\*\*Narration \(verbatim\):\*\*\n\n“(.*?)”\n'
+        # Scenes 1-7 from the production prompt; scenes 8-10 from Ricky's Dec 21 revision.
+        locked = re.findall(block, PROMPT, re.S)[:7] + re.findall(block, REVISION, re.S)
+        self.assertEqual(len(locked), 10)
         self.assertEqual(norm(' '.join(locked)), norm(' '.join(l['text'] for l in NARR['lines'])))
         self.assertEqual(len({l['id'] for l in NARR['lines']}), len(NARR['lines']))
 
@@ -71,6 +75,19 @@ class Timeline(unittest.TestCase):
         self.assertRegex(BOOK, rf"Make Allen Great Again.*Week 14\s*\| {f['td_record']['james']}")
         self.assertEqual(D(f['lem_w1']['james']) - D(f['lem_w1']['lem']), D(f['lem_w1']['margin']))
         self.assertEqual(D(f['margin']['w']) - D(f['margin']['l']), D('0.02'))
+
+    def test_dec21_wildcard_snapshot(self):
+        ctx = Ctx(E, 'private/photos', fake_align())
+        w = {x['name']: x for x in ctx.data['wildcard']}
+        self.assertEqual(D(w['Nick']['actual']) - D(w['Scott']['actual']), D('1.92'))
+        self.assertEqual(D(w['Scott']['projection']) - D(w['Nick']['projection']), D('19.81'))
+        self.assertEqual(D(w['James']['actual']) - D(w['Jay']['actual']), D('38.72'))
+        self.assertEqual(w['Nick']['odds'] + w['Scott']['odds'], 100)
+        self.assertTrue(w['James']['final'] and w['Jay']['final'])
+        self.assertFalse(w['Nick']['final'] or w['Scott']['final'])
+        self.assertEqual(w['Scott']['remaining'], ['Mahomes'])
+        for x in ctx.data['picks']:
+            self.assertIn(x, w)
 
     def test_schedule_chart_matches_brief(self):
         ctx = Ctx(E, 'private/photos', fake_align())

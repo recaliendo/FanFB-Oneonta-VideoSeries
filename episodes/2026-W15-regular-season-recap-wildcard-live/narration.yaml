@@ -34,21 +34,23 @@ lines:
   - {id: L26, text: "Unfortunately, it was the obituary section.", pause: 1.0}
   - {id: L27, text: "While Lyle and EZ get pedicures during their bye week…", tts: "While Lyle and E Z get pedicures during their bye week...", pause: 0.35}
   - {id: L28, text: "two actual playoff matchups are fighting for their lives.", pause: 0.7}
-  - {id: L29, text: "Nick leads Scott by 4.32, but Scott is the 53% favorite, projected to win by 1.89.", tts: "Nick leads Scott by four point three two, but Scott is the fifty-three percent favorite, projected to win by one point eight nine.", pause: 0.45}
-  - {id: L30, text: "Three players left each.", pause: 0.5}
-  - {id: L31, text: "That's not a matchup.", pause: 0.3}
-  - {id: L32, text: "That's a coin flip that's been sitting in traffic on the LIE for three hours, kvetching the whole way.", tts: "That's a coin flip that's been sitting in traffic on the L. I. E. for three hours, kvetching the whole way.", pause: 0.8}
-  - {id: L33, text: "And Scott has Mahomes on Monday night.", pause: 0.35}
-  - {id: L34, text: "Nick, I'd start saying the Shema now.", tts: "Nick, I'd start saying the Sh'ma now.", pause: 0.5}
-  - {id: L35, text: "Mahomes has broken more hearts in December than a Long Island dentist who said he'd 'definitely call after Hanukkah.'", pause: 1.0}
-  - {id: L36, text: "James leads Jay by 25.9.", tts: "James leads Jay by twenty-five point nine.", pause: 0.3}
-  - {id: L37, text: "Yahoo gives James an 83% chance.", tts: "Yahoo gives James an eighty-three percent chance.", pause: 0.45}
-  - {id: L38, text: "Josh Allen's 42.54 did the heavy lifting again.", tts: "Josh Allen's forty-two point five four did the heavy lifting again.", pause: 0.35}
-  - {id: L39, text: "At this point James should be listing Josh as a dependent on his taxes.", pause: 0.8}
-  - {id: L40, text: "Jay needs Goff and the Vikings defense to pull off a small biblical miracle.", pause: 0.4}
-  - {id: L41, text: "We're talking water into wine, Oneonta booty call into housewife, and Jared Goff not throwing a pick in a big game.", tts: "We're talking water into wine, Onee-onta booty call into housewife, and Jared Goff not throwing a pick in a big game.", pause: 0.5}
-  - {id: L42, text: "Only one of those has actually happened.", pause: 1.0}
-  - {id: L43, text: "My picks: Scott, reluctantly. James, convincingly. Jay, spiritually.", pause: 0.6}
-  - {id: L44, text: "See you after Round One.", pause: 0.5}
-  - {id: L45, text: "Zero class. Maximum analytics.", pause: 0.45}
-  - {id: L46, text: "And Rabbbb, the curse is still active, motherfucker.", tts: "And Rab, the curse is still active, motherfucker.", pause: 0.3}
+  # Scenes 8-10 revised by Ricky Dec 21, 2026 2:00 AM ET (see revision_v02.md)
+  - {id: L29, text: "Scott clawed back late in the day Sunday.", pause: 0.35}
+  - {id: L30, text: "JewScott hasn't seen a comeback like that since his bar mitzvah DJ played 'Hava Nagila' twice.", tts: "Jew Scott hasn't seen a comeback like that since his bar mitzvah D J played Hava Nagila twice.", pause: 0.9}
+  - {id: L31, text: "One Hail Mary left for Nick, and Mahomes goes soft on the first hike.", pause: 0.55}
+  - {id: L32, text: "He's fucked more people in December than a Long Island dentist who swore he'd call after Hanukkah.", pause: 0.6}
+  - {id: L33, text: "Eight nights of miracles, one premature ending, and Nick's still waiting for someone to finish.", pause: 1.0}
+  - {id: L34, text: "James put Jay to bed.", pause: 0.5}
+  - {id: L35, text: "Josh Allen's 42.54 did the heavy lifting again.", tts: "Josh Allen's forty-two point five four did the heavy lifting again.", pause: 0.35}
+  - {id: L36, text: "At this point James should be listing Josh as a dependent on his taxes.", pause: 0.8}
+  - {id: L37, text: "Jay needed Goff and the Vikings defense to pull off a small biblical miracle.", pause: 0.4}
+  - {id: L38, text: "We're talking water into wine, Oneonta booty call into housewife, and Jared Goff not throwing a pick in a big game.", tts: "We're talking water into wine, Onee-onta booty call into housewife, and Jared Goff not throwing a pick in a big game.", pause: 0.6}
+  - {id: L39, text: "Well, it didn't happen.", pause: 1.0}
+  - {id: L40, text: "My picks: Clearly, JewScott and James move on.", tts: "My picks: Clearly, Jew Scott and James move on.", pause: 0.55}
+  - {id: L41, text: "We are down to the final scumbags of Oneonta.", tts: "We are down to the final scumbags of Onee-onta.", pause: 0.5}
+  - {id: L42, text: "Typically I would say Lyle would prevail, despite his excommunication from Oneonta, despite the plethora of fat girls…", tts: "Typically I would say Lyle would prevail, despite his excommunication from Onee-onta, despite the plethora of fat girls...", pause: 0.45}
+  - {id: L43, text: "but he went to Albany, which is close fatty competition.", pause: 0.9}
+  - {id: L44, text: "See you after Round One, fuckers…", tts: "See you after Round One, fuckers...", pause: 0.4}
+  - {id: L45, text: "where you will get episode 3 of Fantasy Football After Dark, where there is…", tts: "where you will get episode three of Fantasy Football After Dark, where there is...", pause: 0.35}
+  - {id: L46, text: "Zero class. Maximum analytics.", pause: 0.45}
+  - {id: L47, text: "And Rabbbb, the curse is still active, motherfucker.", tts: "And Rab, the curse is still active, motherfucker.", pause: 0.3}

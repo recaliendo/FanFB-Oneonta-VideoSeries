@@ -4,7 +4,8 @@
 # Any moment not covered by a shot shows the host A-roll (host.mp4 aligned to narration.wav).
 # Shots are full-frame cutaways; overlays are drawn on top of whatever is on screen.
 schema: 1
-snapshot_label: "DEC 20, 2026 · IN PROGRESS"
+snapshot_label: "DEC 21, 2026 · BEFORE MNF"
+wildcard_snapshot: snapshot_2026-12-21.json
 default_lower: ["PLAYOFFS AFTER DARK", "EPISODE 2  /  RICKY CALIENDO"]
 shots:
   # 1 · Opening
@@ -33,19 +34,20 @@ shots:
   - {from: L28@two, to: L28:end+0.4, kind: status}
   # 8 · Nick vs Scott
   - {from: L29, to: L30:end+0.3, kind: matchup, game: nick_scott}
-  - {from: L33, to: L33:end+0.3, kind: mahomes}
+  - {from: L31, to: L31:end+0.3, kind: mahomes}
   # 9 · James vs Jay
-  - {from: L36, to: L38:end+0.2, kind: matchup, game: james_jay}
+  - {from: L34, to: L35:end+0.2, kind: matchup, game: james_jay}
   # 10 · Picks and close
-  - {from: L43, to: L43:end+0.4, kind: picks}
-  - {from: L46:end+0.2, to: END, kind: endslate}
+  - {from: L40, to: L40:end+0.4, kind: picks}
+  - {from: L42@Lyle, to: L42@despite, kind: photo, photo: Lyle, tag: "ARCHIVE · SATIRICAL"}
+  - {from: L47:end+0.2, to: END, kind: endslate}
 overlays:
   - {from: L01, to: L03:end, kind: lower, top: "THE REGULAR SEASON AUDIT", bottom: "EPISODE 2  /  RICKY CALIENDO"}
   - {from: L08, to: L08:end+0.25, kind: banner, text: "SHUT UP, LYLE!"}
   - {from: L11, to: L12:end, kind: lower, top: "THE OFFENSIVE WEAPON", bottom: "JAMES  /  JOSH ALLEN DEPENDENCY"}
   - {from: L14, to: L15:end, kind: lower, top: "FLORIDA MAN DESK", bottom: "SATIRE  ·  NOT A REAL NEWS STORY"}
   - {from: L25, to: L26@obituary, kind: lower, top: "RICKY MAKES HISTORY", bottom: "WEEK 10  /  LOST BY 0.02"}
-  - {from: L31, to: L32:end, kind: lower, top: "NICK vs SCOTT", bottom: "A COIN FLIP STUCK ON THE LIE"}
-  - {from: L34, to: L35:end, kind: lower, top: "MAHOMES ON MONDAY NIGHT", bottom: "NICK  /  START PRAYING"}
-  - {from: L39, to: L42:end, kind: lower, top: "JAMES vs JAY", bottom: "JAY NEEDS GOFF + VIKINGS D/ST"}
-  - {from: L44, to: L46:end, kind: lower, top: "NEXT UPDATE", bottom: "END OF PLAYOFF ROUND 1"}
+  - {from: L32, to: L33:end, kind: lower, top: "MAHOMES ON MONDAY NIGHT", bottom: "NICK  /  NEEDS A HAIL MARY"}
+  - {from: L36, to: L39:end, kind: lower, top: "JAMES 163.34  ·  JAY 124.62", bottom: "FINAL  /  NO BIBLICAL MIRACLE"}
+  - {from: L41, to: L43:end, kind: lower, top: "THE FINAL SCUMBAGS", bottom: "LYLE  /  ALBANY ADJACENT"}
+  - {from: L44, to: L47:end, kind: lower, top: "NEXT UPDATE", bottom: "END OF PLAYOFF ROUND 1"}
