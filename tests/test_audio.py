@@ -94,3 +94,28 @@ class Performance(unittest.TestCase):
                 self.assertLessEqual(abs(lag), 48, line['id'])   # within 1 ms
             # Lead-in is the take's room tone, at the take's level (not silence, not boosted).
             self.assertAlmostEqual(rms_db(y[:int(0.3 * RATE)]), rms_db(src[int(13.6 * RATE):int(14.2 * RATE)]), delta=3)
+
+
+class Continuity(unittest.TestCase):
+    def test_no_replayed_audio_and_real_pauses_kept(self):
+        # Lines 1-3 follow each other in the take; a retake sits between 3 and 4.
+        lines = [{'id': 'L01', 'text': 'a', 'src': [1.0, 2.0], 'pause': 0.4},
+                 {'id': 'L02', 'text': 'b', 'src': [2.9, 4.0], 'pause': 0.4},
+                 {'id': 'L03', 'text': 'c', 'src': [4.1, 5.0], 'pause': 0.4},
+                 {'id': 'L04', 'text': 'd', 'src': [7.0, 8.0], 'pause': 0.5}]
+        words = [{'words': [{'w': w, 's': s, 'e': s + 0.3} for w, s in
+                            [('a', 1.1), ('b', 3.0), ('c', 4.2), ('oops', 5.6), ('d', 7.1)]]}]
+        spans = P.plan({'lines': lines}, words, 10.0)
+        self.assertEqual([[l['id'] for l in s['lines']] for s in spans], [['L01', 'L02', 'L03'], ['L04']])
+        # The 0.9 s natural pause between L01 and L02 is played as recorded (one continuous span).
+        self.assertLess(spans[0]['src0'], 1.0)
+        # The first span stops before the dropped retake and never reaches into the next span.
+        self.assertLessEqual(spans[0]['src1'], 5.6 - 0.05)
+        for s0, s1 in zip(spans, spans[1:]):
+            self.assertLessEqual(s0['src1'], s1['src0'])
+        # Real narration: source spans strictly increase, so no audio is ever replayed.
+        spec = yaml.safe_load(Path('episodes/2026-W15-regular-season-recap-wildcard-live/narration.yaml').read_text())
+        src = [l['src'] for l in spec['lines']]
+        self.assertEqual(src, sorted(src))
+        for (a0, b0), (a1, b1) in zip(src, src[1:]):
+            self.assertLessEqual(b0, a1)

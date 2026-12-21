@@ -10,7 +10,12 @@ silence. Loudness is mastered later by fanfb.episode with a static gain.
 
 Background noise is removed before this step with DeepFilterNet 3 (MIT/Apache-2.0), a
 speech-trained model, limited to 12 dB of attenuation so the room still sounds like a room:
-  deepFilter --atten-lim 12 -o private/take rec48.wav      (then pass that file as --recording)
+  deepFilter --atten-lim 12 -o private/take rec48_pre.wav  (then trim the pre-roll, pass as --recording)
+The take gets 2.8 s of its own room tone prepended first: DeepFilterNet gates the first ~2 s
+of a file while it warms up, which would otherwise mute the opening words.
+
+Lines that follow each other in the take play as one continuous span (Ricky's real pauses, no
+seams); cuts happen only where unused material (retakes, dropped lines) is removed.
 
   python -m fanfb.performance --script episodes/<id>/narration.yaml \
       --recording private/take/recording.m4a --transcript private/take/transcript.json \
@@ -76,32 +81,79 @@ def spoken(transcript, a, b):
     return [w for seg in transcript for w in seg['words'] if w['s'] >= a - 0.05 and w['e'] <= b + 0.05]
 
 
+def unused(words, lines, a, b):
+    """Transcript words spoken in (a, b) that no script line uses: retakes, dropped lines, noise."""
+    used = [l['src'] for l in lines]
+    return [w for seg in words for w in seg['words']
+            if a < w['s'] < b and not any(u0 - 0.05 <= w['s'] <= u1 + 0.05 for u0, u1 in used)]
+
+
+def plan(spec, words, total):
+    """Group lines into source spans that play continuously; cut only where material is dropped.
+
+    Two neighbouring lines stay one continuous span (Ricky's real pause kept, no seam) when the
+    next line follows in the take and nothing unused is spoken between them. Otherwise the span
+    ends at most `pause` after the line, never reaching into dropped material or the next line,
+    and room tone fills up to `pause`.
+    """
+    lines = spec['lines']
+    spans, cur = [], None
+    for i, line in enumerate(lines):
+        a, b = line['src']
+        require(0 <= a - PAD and b <= total, f"{line['id']}: src outside the recording")
+        if cur is None:
+            cur = {'src0': a - PAD, 'lines': []}
+        cur['lines'].append(line)
+        nxt = lines[i + 1] if i + 1 < len(lines) else None
+        gap_words = unused(words, lines, b, nxt['src'][0] if nxt else total)
+        cont = nxt is not None and nxt['src'][0] >= b and not gap_words and (words or nxt['src'][0] - b <= 3.0)
+        if cont:
+            continue
+        end = b + line['pause']
+        if gap_words:
+            end = min(end, gap_words[0]['s'] - 0.05)
+        if nxt is not None and nxt['src'][0] > b:
+            end = min(end, nxt['src'][0] - PAD)
+        end = max(min(end, total), b + 0.05)
+        cur['src1'], cur['fill'] = end, max(0.0, b + line['pause'] - end)
+        spans.append(cur)
+        cur = None
+    return spans
+
+
 def build(script, recording, transcript, out):
     spec = yaml.safe_load(Path(script).read_text(encoding='utf-8'))
     require(spec.get('schema') == 1 and spec['lines'], 'Bad narration script')
     words = json.loads(Path(transcript).read_text()) if transcript else []
     pcm = decode(recording)
-    sec = lambda x: int(round(x * RATE))
+    sec = lambda v: int(round(v * RATE))
     tone = room_tone(pcm, spec['lines'])
     x = sec(XFADE)
+    spans = plan(spec, words, pcm.size / RATE)
+    # Every seam is a cut in room tone: chunk k overlaps chunk k-1 by x samples (equal-power fade).
     chunks, lines, t = [tone[:sec(LEAD_IN)]], [], LEAD_IN
-    for line in spec['lines']:
-        a, b = line['src']
-        require(0 <= a - PAD and b + line['pause'] <= pcm.size / RATE, f"{line['id']}: src outside the recording")
-        clip = pcm[sec(a - PAD) - x:sec(b + line['pause'])]
-        start = t + PAD
-        said = spoken(words, a, b)
-        toks = line['text'].split()
-        if said and len(said) == len(toks):
-            ws = [{'w': tok, 'start': round(start + w['s'] - a, 3), 'end': round(start + w['e'] - a, 3)}
-                  for tok, w in zip(toks, said)]
-            how = 'aligned'
-        else:
-            ws, how = spread(line['text'], start, start + (b - a)), 'spread'
-        lines.append({'id': line['id'], 'text': line['text'], 'start': round(start, 3),
-                      'end': round(start + b - a, 3), 'timing': how, 'words': ws})
+    for span in spans:
+        s0 = span['src0']
+        clip = pcm[sec(s0) - x:sec(span['src1'])]
+        for line in span['lines']:
+            a, b = line['src']
+            start = t + (a - s0)
+            said = spoken(words, a, b)
+            toks = line['text'].split()
+            if said and len(said) == len(toks):
+                ws = [{'w': tok, 'start': round(start + w['s'] - a, 3), 'end': round(start + w['e'] - a, 3)}
+                      for tok, w in zip(toks, said)]
+                how = 'aligned'
+            else:
+                ws, how = spread(line['text'], start, start + (b - a)), 'spread'
+            lines.append({'id': line['id'], 'text': line['text'], 'start': round(start, 3),
+                          'end': round(start + b - a, 3), 'timing': how, 'words': ws})
         chunks.append(clip)
         t += (clip.size - x) / RATE
+        if span['fill'] > 0.02:
+            fill = tone[:sec(span['fill']) + x]
+            chunks.append(fill)
+            t += (fill.size - x) / RATE
     chunks.append(tone[:sec(TAIL) + x])
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -109,7 +161,7 @@ def build(script, recording, transcript, out):
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-',
                     '-c:a', 'pcm_s16le', str(out)], input=pcm_out.tobytes(), check=True)
     report = {'sample_rate': RATE, 'samples': int(pcm_out.size), 'duration': round(pcm_out.size / RATE, 3),
-              'voice': 'host-performance', 'lines': lines}
+              'voice': 'host-performance', 'seams': len(spans) + 1, 'lines': lines}
     out.with_suffix('.align.json').write_text(json.dumps(report, indent=1) + '\n')
     return report
 
