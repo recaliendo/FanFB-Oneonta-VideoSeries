@@ -34,6 +34,11 @@ class Ctx:
         self.facts = json.loads((ep / 'graphics.json').read_text(encoding='utf-8'))
         self.tl = yaml.safe_load((ep / 'timeline.yaml').read_text(encoding='utf-8'))
         self.snapshot_label = self.tl['snapshot_label']
+        if self.tl.get('wildcard_snapshot'):
+            # A later dated capture supersedes the wildcard rows; the season tables stay as archived.
+            later = json.loads((ep / self.tl['wildcard_snapshot']).read_text(encoding='utf-8'))
+            self.data = {**self.data, 'wildcard': later['wildcard'], 'picks': later['picks'],
+                         'mahomes_projection': later.get('mahomes_projection')}
         self.align = align
         self.lines = {l['id']: l for l in align['lines']}
         self.photos_dir = Path(photos)

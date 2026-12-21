@@ -333,7 +333,9 @@ def status(ctx, s, t):
         y = 450 + 380 * i
         card(img, (60, y, W - 60, y + 320))
         t1, t2 = ctx.team(x), ctx.team(y_)
-        text(img, (540, y + 70), 'WILDCARD · IN PROGRESS', 32, GOLD)
+        w = {x['name']: x for x in ctx.data['wildcard']}
+        done = w[x].get('final')
+        text(img, (540, y + 70), 'WILDCARD · FINAL' if done else 'WILDCARD · MNF PENDING', 32, GOLD)
         text(img, (300, y + 180), f"#{t1['seed']} {t1['name'].upper()}", 64, IVORY, True, 420)
         text(img, (540, y + 180), 'vs', 40, GOLD)
         text(img, (780, y + 180), f"#{t2['seed']} {t2['name'].upper()}", 64, IVORY, True, 420)
@@ -354,7 +356,7 @@ def matchup(ctx, s, t):
         text(img, (x, 410), f"#{tm['seed']}  ·  {'–'.join(tm['record'].split('-')[:2])}", 36, GOLD)
         text(img, (x, 510), side['name'].upper(), 80, IVORY, True, 420)
         text(img, (x, 640), num(side['actual'], p), 96, IVORY, True, 420)
-        text(img, (x, 715), 'ACTUAL', 30, GOLD)
+        text(img, (x, 715), 'FINAL' if side.get('final') else ('DONE · 0 LEFT' if not side['remaining'] else 'LIVE'), 30, GOLD)
         ImageDraw.Draw(img).line((x - 170, 760, x + 170, 760), GOLD, 2)
         text(img, (x, 820), f"PROJ {side['projection']}", 42, IVORY, False, 420)
         text(img, (x, 890), f"{side['odds']}%", 56, GOLD, False, 420)
@@ -365,15 +367,18 @@ def matchup(ctx, s, t):
     lead_name = left['name'] if gap > 0 else right['name']
     proj_name = left['name'] if edge > 0 else right['name']
     text(img, (540, 1190), f'{abs(gap):.2f}', 140, GOLD, True)
-    text(img, (540, 1290), f'{lead_name.upper()} LEADS NOW  ·  {proj_name.upper()} +{abs(edge):.2f} PROJECTED', 34, IVORY)
+    if left.get('final'):
+        text(img, (540, 1290), f'{lead_name.upper()} WINS  ·  FINAL', 34, IVORY)
+    else:
+        text(img, (540, 1290), f'{lead_name.upper()} LEADS NOW  ·  {proj_name.upper()} +{abs(edge):.2f} PROJECTED', 34, IVORY)
     y = 1370
     d = ImageDraw.Draw(img)
     d.line((60, y - 20, W - 60, y - 20), SLATE, 2)
     for i, side in enumerate((left, right)):
         text(img, (60, y + 30 + 70 * i), f"{side['name'].upper()} LEFT:", 30, GOLD, False, 230, 'lm')
-        text(img, (300, y + 30 + 70 * i), '  ·  '.join(side['remaining']), 32, IVORY, False, 720, 'lm')
+        text(img, (300, y + 30 + 70 * i), '  ·  '.join(side['remaining']) or 'NOBODY', 32, IVORY, False, 720, 'lm')
     if s['game'] == 'james_jay':
-        text(img, (540, y + 200), f"JOSH ALLEN: {ctx.data['allen']} ALREADY BANKED", 36, GOLD)
+        text(img, (540, y + 200), f"JOSH ALLEN: {ctx.data['allen']}  ·  HEAVY LIFTING", 36, GOLD)
     return img, t > 1.0
 
 
@@ -388,13 +393,18 @@ def mahomes(ctx, s, t):
     text(img, (540, 1200), "SCOTT'S REMAINING STARTERS", 34, GOLD)
     scott = next(x for x in ctx.data['wildcard'] if x['name'] == 'Scott')
     text(img, (540, 1280), '  ·  '.join(scott['remaining']), 46, IVORY)
-    text(img, (540, 1400), 'NICK LEADS BY 4.32  ·  SCOTT PROJECTED +1.89', 32, IVORY)
+    nick = next(x for x in ctx.data['wildcard'] if x['name'] == 'Nick')
+    gap, edge = D(nick['actual']) - D(scott['actual']), D(scott['projection']) - D(nick['projection'])
+    lead = f'NICK LEADS BY {gap:.2f}' if gap > 0 else f'SCOTT LEADS BY {-gap:.2f}'
+    text(img, (540, 1400), f'{lead}  ·  SCOTT PROJECTED +{edge:.2f}', 32, IVORY)
+    if ctx.data.get('mahomes_projection'):
+        text(img, (540, 1470), f"MAHOMES PROJ {ctx.data['mahomes_projection']}  ·  NICK HAS NOBODY LEFT", 30, GOLD)
     return img, t > 0.5
 
 
 def picks(ctx, s, t):
     img = base('ONEONTA', 'WEEK 15', "RICKY'S PICKS")
-    rows = [(x, 'RAZOR THIN' if x['odds'] < 60 else 'CLEAR FAVORITE')
+    rows = [(x, 'FINAL' if x.get('final') else ('RAZOR THIN' if x['odds'] < 60 else 'MNF PENDING · PROJECTED'))
             for x in ctx.data['wildcard'] if x['name'] in ctx.data['picks']]
     for i, (side, tag) in enumerate(sorted(rows, key=lambda r: r[0]['odds'])):
         y = 420 + 420 * i
@@ -404,8 +414,8 @@ def picks(ctx, s, t):
         text(img, (W - 110, y + 90), f"{side['odds']}%", 96, GOLD, True, 360, 'rm')
         text(img, (110, y + 190), tag, 38, GOLD, False, 600, 'lm')
         bar(img, (110, y + 250, W - 110, y + 290), side['odds'] / 100 * a)
-    text(img, (540, 1340), 'JAY: SPIRITUALLY', 54, IVORY, True)
-    text(img, (540, 1420), 'NOT A PICK  ·  YAHOO ODDS AS OF DEC 20', 30, GOLD)
+    text(img, (540, 1340), 'THE FINAL SCUMBAGS', 54, IVORY, True)
+    text(img, (540, 1420), 'YAHOO ODDS AS OF ' + ctx.snapshot_label, 30, GOLD)
     return img, t > 1.0
 
 
