@@ -1,0 +1,13 @@
+/exports/
+/private/
+.env*
+*.wav
+*.mp4
+*.webp
+*.mov
+*.safetensors
+*.pt
+__pycache__/
+.venv/
+.pytest_cache/
+*.egg-info/

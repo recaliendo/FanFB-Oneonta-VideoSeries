@@ -1,0 +1,39 @@
+schema: 1
+title: 'Episode 2: 2026-27 Recap and Wildcard Status Update'
+series: ONEONTA
+subtitle: PLAYOFFS AFTER DARK
+mode: proof
+backend: local
+script: script.md
+assets: assets.json
+statistics: snapshot.json
+host_ref: host
+voice:
+  mode: scratch
+  wav: private/authorized-episode02.wav
+  voice_id: rms
+render: {width: 1080, height: 1920, fps: 25, frames: 475, crf: 17}
+brand: {navy: '#0B1527', gold: '#E4B55E', ivory: '#FFF3D8', burgundy: '#621627', slate: '#52647B'}
+# All timings are integer frames. Endpoints are exclusive. Temporary excerpt only.
+shots:
+  - [0, 52, title]
+  - [52, 125, standings]
+  - [125, 190, scoring]
+  - [190, 390, chart, chart]
+  - [390, 423, reference, host]
+  - [423, 475, photo, Lyle]
+captions:
+  - [0, 48, 'Good evening, Oneonta.']
+  - [52, 120, 'Lyle and EZ went twelve and two.']
+  - [125, 181, 'Lyle led the league in scoring']
+  - [181, 233, 'against its easiest schedule.']
+  - [242, 287, 'Outstanding numbers.']
+  - [307, 375, 'A lovely little velvet-rope schedule.']
+  - [393, 422, 'Shut up, Lyle.']
+audio:
+  - {start: 0, source: greeting, frames: 52}
+  - {start: 52, speak: 'Lyle and easy went twelve and two.'}
+  - {start: 125, speak: 'Lyle led the league in scoring against its easiest schedule.'}
+  - {start: 242, speak: 'Outstanding numbers.'}
+  - {start: 307, speak: 'A lovely little velvet rope schedule.'}
+  - {start: 390, source: host, frames: 33}

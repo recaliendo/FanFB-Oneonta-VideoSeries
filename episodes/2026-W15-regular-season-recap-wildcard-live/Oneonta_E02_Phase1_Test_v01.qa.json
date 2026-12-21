@@ -1,0 +1,15 @@
+{
+  "scope": "Phase 1 compositor excerpt only",
+  "sha256": "a3918e892da6928ed14119bae8815e8513689afda59cb90e2c2367abc3822643",
+  "frames": 475,
+  "seconds": 19.0,
+  "video": "1080x1920 H.264 yuv420p 25 CFR",
+  "audio": "stereo AAC 48000 Hz",
+  "integrated_lufs": -16.04,
+  "true_peak_dbtp": -5.31,
+  "full_decode": true,
+  "faststart": true,
+  "seeks": 3,
+  "sync": "Not evaluated. No new host performance.",
+  "release": false
+}
