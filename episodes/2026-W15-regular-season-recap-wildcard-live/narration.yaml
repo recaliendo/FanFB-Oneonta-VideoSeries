@@ -21,7 +21,7 @@ lines:
   - {id: L11, text: "James, you're not on top of the league.", src: [43.62, 45.82], pause: 0.2}
   - {id: L12, text: "You're Josh Allen with a dumb team name.", src: [45.96, 48.94], pause: 0.58}
   - {id: L13, text: "Even Hailee Steinfeld doesn't depend on Josh as much as your roster does.", src: [49.52, 54.48], pause: 1.6}
-  - {id: L14, text: "Jay gave us the lowest scoring points, scored in Week 9 with 58.38.", src: [57.12, 64.06], pause: 0.76}
+  - {id: L14, text: "Jay gave us the lowest points scored week with 58.38 during Week 9.", src: [57.12, 64.06], pause: 0.76}
   - {id: L15, text: "Somewhere in Florida, a Florida Man read this box score and said,", src: [64.82, 70.22], pause: 0.2}
   - {id: L16, text: "'Damn, and I thought my week was bad,' and he'd just been arrested for fighting a mailbox.", src: [70.34, 77.18], pause: 1.6}
   - {id: L17, text: "Chad had the lowest season total.", src: [79.22, 82.14], pause: 0.74}
@@ -36,7 +36,7 @@ lines:
   - {id: L26, text: "LemDaddy faced the toughest schedule and lost 11.", src: [110.64, 114.62], pause: 1.32}
   - {id: L27, text: "Sorry, Commissioner.", src: [115.94, 116.9], pause: 0.22}
   - {id: L28, text: "James beat him by 112 points.", src: [117.12, 122.16], pause: 1.6}
-  - {id: L29, text: "And yours truly, Ricky Caliendo, lost by a season.", src: [124.98, 130.38], pause: 0.42}
+  - {id: L29, text: "And yours truly lost by two hundredths of a point.", src: [124.98, 130.38], pause: 0.42}
   - {id: L30, text: "Oh, wait.", src: [130.8, 131.64], pause: 0.44}
   - {id: L31, text: "The league's whole-history, record-breaking .02 points.", src: [132.08, 139.56], pause: 0.2}
   - {id: L32, text: "The smallest victory margin in all of the shitty, degenerate,", src: [139.72, 144.88], pause: 0.68}
