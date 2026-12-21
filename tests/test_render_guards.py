@@ -20,9 +20,9 @@ class HostGuard(unittest.TestCase):
             w.writeframes(bytes(2 * 19200))
         self.align = dict(duration=0.4, samples=19200)
 
-    def fixture(self, frames=10, offset='0'):
+    def fixture(self, frames=10, offset='0', size='720x792'):
         subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-f', 'lavfi',
-                        '-i', 'color=white:size=720x792:rate=25', '-output_ts_offset', offset,
+                        '-i', f'color=white:size={size}:rate=25', '-output_ts_offset', offset,
                         '-frames:v', str(frames), '-c:v', 'libx264', '-pix_fmt', 'yuv420p',
                         '-preset', 'ultrafast', str(self.host)], check=True)
 
@@ -48,6 +48,22 @@ class HostGuard(unittest.TestCase):
         check_host(self.host, self.wav, self.align, limit=0.2)
         with self.assertRaisesRegex(ValueError, 'too short'):
             check_host(self.host, self.wav, self.align, limit=0.24)
+
+    def test_hd_host_accepted_other_sizes_rejected(self):
+        self.fixture(size='1080x1188')
+        check_host(self.host, self.wav, self.align)
+        reader = HostReader(self.host)
+        try:
+            img = reader.frame(9)
+            self.assertGreater(min(img.getpixel((540, 1199))), 240)
+            self.assertLess(max(img.getpixel((540, 1200))), 60)
+        finally:
+            reader.proc.stdout.close()
+            reader.proc.wait(timeout=10)
+        self.host.unlink()
+        self.fixture(size='1080x1080')
+        with self.assertRaisesRegex(ValueError, '1080x1188'):
+            check_host(self.host, self.wav, self.align)
 
     def test_offset_rejected(self):
         self.fixture(offset='0.08')
