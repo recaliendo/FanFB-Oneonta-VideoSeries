@@ -1,0 +1,228 @@
+{
+ "created_utc": "2026-12-21T06:24:32.743278+00:00",
+ "file": "Oneonta_Playoffs_After_Dark_Episode_02_2026_27_Recap_and_Wildcard_Update_v01.mp4",
+ "sha256": "fbc3d5e028b0537e9f04ea2da74134100cabf8ca3a325d10bd192e29294abc5c",
+ "status": "candidate",
+ "frames": 5105,
+ "fps": 25,
+ "size": [
+  1080,
+  1920
+ ],
+ "narration": {
+  "file": "narration.wav",
+  "sha256": "08eab98db5e14f9d53ed05dcdcee5c118d651114d5ce2b7ea302bf2086b67adb",
+  "voice": "takes"
+ },
+ "host": {
+  "file": "host.mp4",
+  "sha256": "d6b5a75a235b07780d64f7cc8f0f7d6baf3e95b2e24cc97084c1ea9782a43c21"
+ },
+ "photos": {
+  "Lyle": "403c7255d9302c961febaa630c266b00974d2f7b86aae889dc300b6a8c6b42ad",
+  "Chad": "98f4778d2c59b3890f7dcf8c8f06e32da41691e4b6930211f8e6ab1f2f04022e",
+  "Rabbbb2": "ea771d7f0891e0d4d58c94e947e991d4c4812bda8b3cd9c2332b792b82da9f09",
+  "Ricky": "f55140c822ef68a1b04f1f676059f72911922954d2a5752af479f2a1a1e7570b",
+  "EZ": "766e230cc386197b1b283c537dfc3c47082176d7c8aaffed51381c9666132ee0",
+  "Crest": "30e4d316731c425e6d46a58925ec6b2388cd107863da343922faa25a2b8006bd"
+ },
+ "code": {
+  "fanfb\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "fanfb\\alignment.py": "3d4a3bfcc430928bf33c23e15a6e0d1729d98d6044036f2458f6422bd0d3ad12",
+  "fanfb\\composite.py": "3d23707e01e06254fcde1afafd8475b9c49fa1589973d6a30b334dd0b445c04b",
+  "fanfb\\config.py": "989e6c5f1aaf0c041fa52daf4d0cfc666bf639154c83fc3a2767ab7bc839c9b5",
+  "fanfb\\episode.py": "ddbd9958b2ed142e18aad21265b52d9774c92bcc862b732324342e223461c962",
+  "fanfb\\landmarks.py": "e27e219cd100261f7fca963746ac2b5b6c0acf8fe59feac3eeea011f9a92a03b",
+  "fanfb\\narration.py": "041dfb4175dd282a8cd8dfa8731f547181f446832623c0681b6be7d95d1226c2",
+  "fanfb\\performance.py": "8bfb865d1d5aab513e50f43ded9e8b018cfda2f1a854da68d8a814f71151225d",
+  "fanfb\\prepare_landmarks.py": "55360b1cf620549cfb22b38124de969f78e11be1405f0d8a18899a67811b823f",
+  "fanfb\\qa.py": "b49f8034b7d17719dd32cfdbec97713c08b5999333efe400bc76f082bd7221bd",
+  "fanfb\\render.py": "50f54ec3f73a569d930705b8785267a1c1fe703c6aca0df004b1e4636be395d3",
+  "fanfb\\templates.py": "99d9c9e85359fb5056e5d1c6d30da89895dc93d8f4cc1103139de3be1cf7b724",
+  "fanfb\\voice.py": "b3cd55e7c7d4e1ca945d72d106644234ebf2a948a9c3392f5ce5c708a96a3abb"
+ },
+ "fonts": {
+  "DejaVuSans-Bold.ttf": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895",
+  "DejaVuSerif-Bold.ttf": "847b33e13925f19ff87e4d934d6b3cf7cac35ce16424f6f670e40c2f377cf2df"
+ },
+ "episode": {
+  "assets.json": "ca2620fc46e08d3cab44e669c52b3797efa6ec19bdc078080fe4b9294d46bd0d",
+  "cues.json": "a95a0f60e04ef17fe1b569585593e77665533e4afe637b6dd6b284382478876d",
+  "episode.yaml": "82df3fe5c3e7ac0a590cf0ba81fc31fa0dd331e53df0c9cfbd98e56e3f02f474",
+  "graphics.json": "0107ab5cabba41c11d938cdee79ef7487d231f04cfbe50cb8213a570946bae42",
+  "narration.yaml": "1229b196c6fa13f26f26ecb485397659810e6c069b9664cc27cc3e200523de26",
+  "Oneonta_E02_Phase1_Test_v01.manifest.json": "e2d020e7b0541552a6310b11f0940fb30a67b8db6317ee99c5c8f090f0354b61",
+  "Oneonta_E02_Phase1_Test_v01.qa.json": "427dcf81d139f4764bbdd0626ec6d17f6eb21266930fddf5589838fb35dcb520",
+  "phase0-qa.json": "a54ca52d54268629830b2c47bea1c123a8b52b3d31095adb836d0024be0f5fd2",
+  "snapshot.json": "545cab9708168cc10e20a81a705a0732fe7de4d166378f4f70e043a7189e02a1",
+  "timeline.yaml": "40c9a997e6dab042e2329743ed2b81228fa17f4247a2ebeb792b785f8e224ac1"
+ },
+ "shots": [
+  {
+   "from": "L02",
+   "to": "L02:end+0.15",
+   "kind": "title",
+   "_t0": 2.075,
+   "_t1": 4.268000000000001
+  },
+  {
+   "from": "L04",
+   "to": "L05@easiest",
+   "kind": "byes",
+   "_t0": 9.395,
+   "_t1": 14.111
+  },
+  {
+   "from": "L05@easiest",
+   "to": "L07:end+0.5",
+   "kind": "sos",
+   "_t0": 14.111,
+   "_t1": 20.132
+  },
+  {
+   "from": "L08:end+0.25",
+   "to": "L09-0.1",
+   "kind": "photo",
+   "photo": "Lyle",
+   "_t0": 21.844,
+   "_t1": 23.694
+  },
+  {
+   "from": "L09",
+   "to": "L10:end+0.2",
+   "kind": "james",
+   "_t0": 23.794,
+   "_t1": 35.645
+  },
+  {
+   "from": "L13",
+   "to": "L13:end+0.4",
+   "kind": "jay",
+   "_t0": 45.489,
+   "_t1": 51.62
+  },
+  {
+   "from": "L16",
+   "to": "L17@wrong",
+   "kind": "chad",
+   "_t0": 61.513,
+   "_t1": 65.141
+  },
+  {
+   "from": "L17@wrong",
+   "to": "L17:end+0.8",
+   "kind": "photo",
+   "photo": "Chad",
+   "_t0": 65.141,
+   "_t1": 69.431
+  },
+  {
+   "from": "L18",
+   "to": "L19@Ricky",
+   "kind": "rabbbb",
+   "_t0": 69.631,
+   "_t1": 75.815
+  },
+  {
+   "from": "L19@Ricky",
+   "to": "L20:end+0.4",
+   "kind": "curse",
+   "photo": "Rabbbb2",
+   "_t0": 75.815,
+   "_t1": 85.557
+  },
+  {
+   "from": "L21",
+   "to": "L22:end+0.5",
+   "kind": "lemdaddy",
+   "_t0": 85.957,
+   "_t1": 93.708
+  },
+  {
+   "from": "L23",
+   "to": "L24:end+0.4",
+   "kind": "margin",
+   "_t0": 94.108,
+   "_t1": 101.67
+  },
+  {
+   "from": "L26@obituary",
+   "to": "L26:end+0.9",
+   "kind": "photo",
+   "photo": "Ricky",
+   "_t0": 105.919,
+   "_t1": 108.24300000000001
+  },
+  {
+   "from": "L27@Lyle",
+   "to": "L27@EZ",
+   "kind": "photo",
+   "photo": "Lyle",
+   "_t0": 108.72,
+   "_t1": 109.62
+  },
+  {
+   "from": "L27@EZ",
+   "to": "L27@pedicures",
+   "kind": "photo",
+   "photo": "EZ",
+   "_t0": 109.62,
+   "_t1": 110.24
+  },
+  {
+   "from": "L27@pedicures",
+   "to": "L28@two",
+   "kind": "twoup",
+   "photos": [
+    "Lyle",
+    "EZ"
+   ],
+   "_t0": 110.24,
+   "_t1": 112.224
+  },
+  {
+   "from": "L28@two",
+   "to": "L28:end+0.4",
+   "kind": "status",
+   "_t0": 112.224,
+   "_t1": 116.63600000000001
+  },
+  {
+   "from": "L29",
+   "to": "L30:end+0.3",
+   "kind": "matchup",
+   "_t0": 116.936,
+   "_t1": 127.366
+  },
+  {
+   "from": "L33",
+   "to": "L33:end+0.3",
+   "kind": "mahomes",
+   "_t0": 135.926,
+   "_t1": 138.29600000000002
+  },
+  {
+   "from": "L36",
+   "to": "L38:end+0.2",
+   "kind": "matchup",
+   "_t0": 148.908,
+   "_t1": 160.958
+  },
+  {
+   "from": "L43",
+   "to": "L43:end+0.4",
+   "kind": "picks",
+   "_t0": 184.521,
+   "_t1": 190.96800000000002
+  },
+  {
+   "from": "L46:end+0.2",
+   "to": "END",
+   "kind": "endslate",
+   "_t0": 200.89,
+   "_t1": 204.19
+  }
+ ],
+ "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+ "cost_usd": 0
+}
