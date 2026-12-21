@@ -458,19 +458,26 @@ def rail(img):
     text(img, (540, 1500), 'ZERO CLASS. MAXIMUM ANALYTICS.', 30, GOLD)
 
 
+@lru_cache(maxsize=512)
+def caption_layout(words):
+    """Keep all words inside the two-line caption box at a readable size."""
+    for size in range(46, 39, -1):
+        f = font(size)
+        lines = []
+        for word in words:
+            if lines and f.getlength(lines[-1] + ' ' + word) <= 900:
+                lines[-1] += ' ' + word
+            else:
+                lines.append(word)
+        if 1 <= len(lines) <= 2 and all(f.getlength(line) <= 900 for line in lines):
+            return size, tuple(lines)
+    raise ValueError('Caption exceeds two lines. Split the timed cue before encoding.')
+
+
 def caption(img, words):
     d = ImageDraw.Draw(img)
-    f = font(46)
-    lines, cur = [], ''
-    for w in words:
-        trial = (cur + ' ' + w).strip()
-        if d.textlength(trial, font=f) > 900 and cur:
-            lines.append(cur)
-            cur = w
-        else:
-            cur = trial
-    lines.append(cur)
-    lines = lines[-2:]
+    size, lines = caption_layout(tuple(words))
+    f = font(size)
     h = 30 + 60 * len(lines)
     y = 1790 - h
     d.rounded_rectangle((54, y, W - 54, y + h), 18, fill='#070D19', outline=GOLD, width=3)
