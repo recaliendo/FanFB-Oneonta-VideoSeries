@@ -16,13 +16,13 @@ Historical episode timestamps and editable render source for these reference fil
 | 2026-12-20 | Regular season, final standings, Week 15 live playoff snapshot, conditional championship paths | [Season results and bracket](../data/2026/Oneonta_2026_Season_Results_and_Playoff_Bracket.md) | 70 results reconciled; live results not final |
 | 2026-12-20 | Team statistics, team points, head-to-head and all-time record book | [Record book](../data/2026/Oneonta_2026_Record_Book.md) | Supplied Yahoo transcription; historical values not independently verified |
 
-## Episode 2 — In production
+## Episode 2 — Release candidate
 
 | Episode ID | Title | Round | Data snapshot | Estimated runtime | Status | Source |
 |---|---|---|---|---:|---|---|
-| 2026-W15-regular-season-recap-wildcard-live | 2026-27 Recap and Wildcard Status Update | Week 15 wildcard | Dec 20, 2026 ET, in progress (exact time not supplied) | ~3:24 including tail | Narration approved · earlier host test approved · replacement sample due before full render · no release | [Handoff](HANDOFF_CODEX_EPISODE_02.md) · [QA and source](../episodes/2026-W15-regular-season-recap-wildcard-live/QA.md) · [Locked brief](../episodes/2026-W15-regular-season-recap-wildcard-live/CODEX_PRODUCTION_PROMPT.md) · [Landmark integration](https://github.com/recaliendo/FanFB-Oneonta-VideoSeries/pull/8) |
+| 2026-W15-regular-season-recap-wildcard-live | 2026-27 Recap and Wildcard Status Update | Week 15 wildcard | Dec 20, 2026 ET, in progress (exact time not supplied) | 3:24.2 (204.20 s, 5,105 frames) | v01 release candidate rendered Dec 21, 2026 ET with the owner-approved host recipe · technical QA passed (−16.8 LUFS, −4.9 dBTP) · awaiting owner playback sign-off · MP4 private (gitignored `exports/`) | [Handoff](HANDOFF_CODEX_EPISODE_02.md) · [QA and source](../episodes/2026-W15-regular-season-recap-wildcard-live/QA.md) · [Locked brief](../episodes/2026-W15-regular-season-recap-wildcard-live/CODEX_PRODUCTION_PROMPT.md) · [Landmark integration](https://github.com/recaliendo/FanFB-Oneonta-VideoSeries/pull/8) |
 
-The 3:51 cue sheet is the original editorial plan. The approved narration is reported at 201.59 seconds. With the renderer's 2.60-second tail the estimated timeline is 204.19 seconds, or 5,105 frames at 25 fps. Confirm the actual export before recording a release duration.
+The 3:51 cue sheet is the original editorial plan. The measured v01 export is 204.20 seconds (201.59 s narration plus the 2.60 s tail), 5,105 frames at 25 fps. Output: `exports/Oneonta_Playoffs_After_Dark_Episode_02_2026_27_Recap_and_Wildcard_Update_v01.mp4`, SHA-256 `fbc3d5e028b0537e9f04ea2da74134100cabf8ca3a325d10bd192e29294abc5c`; captions and manifest are in the episode folder.
 
 ## Future episodes
 

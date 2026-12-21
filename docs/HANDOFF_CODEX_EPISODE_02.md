@@ -2,6 +2,9 @@
 
 **Owner update for the next sample.** Follow the [landmark replacement procedure](FACE_LANDMARKS.md) before running the host pipeline. The previous approval only covers the earlier take. Replace the restricted detector and dense landmark weights in every active stage, show the new 15-second sample locally, and wait for approval before the full render.
 
+**Superseded Dec 21, 2026 ET.** Ricky chose to keep the approved InsightFace-based take rather than wait for a replacement sample. The full host and the v01 episode are rendered; see the [Episode 02 final QA](../episodes/2026-W15-regular-season-recap-wildcard-live/QA.md). The landmark replacement is still required before any monetisation.
+
+
 Read [AGENTS.md](../AGENTS.md), the [architecture log](ARCHITECTURE.md) and the [governing production brief](../episodes/2026-W15-regular-season-recap-wildcard-live/CODEX_PRODUCTION_PROMPT.md) in that order.
 
 ## Hard rules (from Ricky)

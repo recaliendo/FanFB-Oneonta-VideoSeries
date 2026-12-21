@@ -41,3 +41,23 @@ The later projected margins are 1.89 for Scott and 20.59 for James. Verify new d
 Follow the [production handoff](../../docs/HANDOFF_CODEX_EPISODE_02.md). Verify the approved narration and word timings locally. Compare the new 20–35 second sample with the earlier host take before requesting approval. SyncNet score was not measured. A calibrated evaluation requires an authorized synchronized control. Final episode playback, mixing, continuity and owner approval are outstanding.
 
 [Full source script](script.md) · [editorial cues](cues.json) · [standings and dated scores](snapshot.json) · [private asset mapping](assets.json) · [proof configuration](episode.yaml)
+
+## Episode 02 final · v01 (Dec 21, 2026 ET)
+
+**Release candidate rendered and checked. Owner playback sign-off is still outstanding.** The MP4 is private: it stays in the gitignored `exports/` folder because the repo is public. Captions and manifest are committed here.
+
+| Check | Result |
+|---|---|
+| Output | `exports/Oneonta_Playoffs_After_Dark_Episode_02_2026_27_Recap_and_Wildcard_Update_v01.mp4`, 46,613,954 bytes, SHA-256 `fbc3d5e0…294abc5c`. [Manifest](Oneonta_Playoffs_After_Dark_Episode_02_2026_27_Recap_and_Wildcard_Update_v01.manifest.json) (status `candidate`), [captions](Oneonta_Playoffs_After_Dark_Episode_02_2026_27_Recap_and_Wildcard_Update_v01.srt) (65 cues) |
+| Picture | 1080 × 1920 H.264 High, yuv420p, 25/1 CFR, 5,105 frames, 204.20 s (201.59 s narration + 2.60 s tail). `moov` before `mdat` (fast start). |
+| Sound | AAC LC 48 kHz stereo. EBU R128: **−16.8 LUFS** integrated (target −16 ±1), **−4.9 dBTP** true peak (limit −1), LRA 3.3 LU. |
+| Host track | `private/host/host.mp4`, 720 × 792, 25 fps, **5,040 frames** = round(201.59 × 25), narration muxed from frame 0, SHA-256 `d6b5a75a…82a43c21`. |
+| Host recipe | The approved recipe, by owner decision on Dec 21: LivePortrait synthetic sway with blinks (one continuous motion track), LatentSync 1.5 at 25 steps, guidance 2.0, DeepCache and seed 1247, in ten 500-frame chunks with 16-frame padding and crossfaded joins, then the lower-face composite and GFPGAN v1.4 at 0.5 on the mouth. Motion track and LatentSync ran on the laptop RTX 4060. The GFPGAN pass ran on the owner's RunPod RTX A5000 (torch 2.8.0+cu129, `cuda`), taking 1,657 s, with 5,040 frames, 0 missed faces and 328 nvidia-smi samples averaging 26% utilization (max 61%). Pod files were deleted afterwards. |
+| Detector licence | This take uses InsightFace buffalo_l detection and landmarks, which are **non-commercial only**. That is acceptable for the private league video. Swap to the [MediaPipe replacement](../../docs/FACE_LANDMARKS.md) and re-render before any monetisation. |
+| Seams | Face-region frame-to-frame difference at the nine chunk joins: max 0.93–1.55 against a whole-clip p99 of 1.24 (0.75–1.25 × p99). The joins sit within normal head motion and blinks, with no visible jump. |
+| Visual | 16-frame contact sheet, evenly spaced. All photo cutaways rendered (Lyle, Chad, Rabbbb2, Ricky, EZ, Crest hashed in manifest; none missing). Captions sit in the lower band, well below the mouth, with no clipped text. The AI-likeness label shows on host shots. |
+| Facts | Graphics match `snapshot.json` (Week 15 in progress, Dec 20 Yahoo snapshot): Nick 97.70 vs Scott 93.38 (proj 130.94 / 132.83, 47 / 53 %), James 140.94 vs Jay 115.04 (proj 164.34 / 143.75, 83 / 17 %). These are live projections, not final results, and are labelled as such. |
+| Sync | **SyncNet not measured.** Proxy (`host_qa.py`: 106-point mouth height against audio RMS over all 5,040 frames): best lag +1 frame (40 ms), r = 0.32 (0.31 at lag 0). The idle base without lips scores r = 0.05, and the approved 15 s test scored 0.26. Mouth sharpness is 0.43× the idle mouth (test 0.48×) and eye sharpness is 109 (source 118). The lower face shifts 5 colour levels against the idle frame. Upper-face PSNR against idle is 39.1 dB. |
+| Tests | `python -X utf8 -m unittest discover -s tests`: 23 run, 22 pass, 1 skipped (the landmark model test needs the optional worker). |
+
+Known weak spot (accepted earlier): the mouth stays a little softer than the beard up close.
