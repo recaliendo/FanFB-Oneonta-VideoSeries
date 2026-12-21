@@ -1,56 +1,70 @@
-# Locked Episode 2 dialogue (CODEX_PRODUCTION_PROMPT.md §5), one entry per recorded take.
-# text: caption text, verbatim from the brief (punctuation normalized only).
-# tts:  what the voice engine reads, with numbers and names spelled for pronunciation.
-#       Omit when identical to text.
-# pause: silence after the line, seconds (comedic beats get longer holds).
+# Episode 2 dialogue as performed by Ricky (his own recording, Dec 21, 2026, 2:19 AM ET).
+# text:  caption text (names spelled to series canon; words as spoken).
+# src:   [start, end] seconds of this line in the private recording (private/take/recording.m4a).
+# pause: room tone kept after the line, seconds (the natural gap, capped at 1.6 s).
+# Not used from the recording: a retake ("James put Jay to bed"), a stray "James.", a closing
+# aside, and the "escaped the oven" line, which was cut editorially. See revision_v03.md.
+# Build: python -m fanfb.performance (see that module).
 schema: 1
-voice_rate_hint: deadpan, flamboyant, unhurried
+source: performance
 lines:
-  - {id: L01, text: "Good evening, Oneonta.", tts: "Good evening, Onee-onta.", pause: 0.45}
-  - {id: L02, text: "Let's do a regular season recap.", pause: 0.3}
-  - {id: L03, text: "I have the numbers, and frankly, several of you need a refund.", pause: 0.7}
-  - {id: L04, text: "Lyle and EZ went twelve and two.", tts: "Lyle and E Z went twelve and two.", pause: 0.35}
-  - {id: L05, text: "Lyle led the league in scoring against its easiest schedule.", pause: 0.45}
-  - {id: L06, text: "Outstanding numbers.", pause: 0.4}
-  - {id: L07, text: "A lovely little velvet-rope schedule.", pause: 0.8}
-  - {id: L08, text: "Shut up, Lyle.", pause: 2.2}
-  - {id: L09, text: "James posted the season's biggest score: two hundred ten point seven eight.", pause: 0.45}
-  - {id: L10, text: "Sixteen touchdowns in Week Fourteen, one shy of the league record from 2014.", tts: "Sixteen touchdowns in Week Fourteen, one shy of the league record from twenty fourteen.", pause: 0.55}
-  - {id: L11, text: "James, you're not a top team, you're Josh Allen with a dumb team name.", pause: 0.4}
-  - {id: L12, text: "Even Hailee Steinfeld doesn't depend on Josh as much as your roster does.", pause: 0.9}
-  - {id: L13, text: "Jay gave us the lowest points scored week with 58.38 during Week 9...", tts: "Jay gave us the lowest points scored week, with fifty-eight point three eight, during Week Nine...", pause: 0.6}
-  - {id: L14, text: "Somewhere a Florida Man read that box score and said, 'Damn, and I thought my week was bad.'", pause: 0.4}
-  - {id: L15, text: "He'd just been arrested for fighting a mailbox.", pause: 0.9}
-  - {id: L16, text: "Chad had the lowest season total.", pause: 0.35}
-  - {id: L17, text: "Dude's been yanking on the wrong udder all season and wondering why nothing's coming out.", pause: 1.0}
-  - {id: L18, text: "Rabbbb outscored two playoff teams and still only won four games.", tts: "Rab outscored two playoff teams and still only won four games.", pause: 0.4}
-  - {id: L19, text: "That's not bad luck, that's the Ricky Curse.", pause: 0.4}
-  - {id: L20, text: "You put a cocky-ass bet against Ricky in Week 1, and the fantasy gods have been keying your car every Sunday since.", tts: "You put a cocky-ass bet against Ricky in Week One, and the fantasy gods have been keying your car every Sunday since.", pause: 0.8}
-  - {id: L21, text: "LemDaddy faced the toughest schedule and lost eleven.", tts: "Lem Daddy faced the toughest schedule and lost eleven.", pause: 0.35}
-  - {id: L22, text: "James beat him by one hundred twelve point eight two.", pause: 0.9}
-  - {id: L23, text: "And yours truly lost by two hundredths of a point.", pause: 0.4}
-  - {id: L24, text: "The smallest victory margin in league history.", pause: 0.7}
-  - {id: L25, text: "I finally made the record book.", pause: 0.6}
-  - {id: L26, text: "Unfortunately, it was the obituary section.", pause: 1.0}
-  - {id: L27, text: "While Lyle and EZ get pedicures during their bye week…", tts: "While Lyle and E Z get pedicures during their bye week...", pause: 0.35}
-  - {id: L28, text: "two actual playoff matchups are fighting for their lives.", pause: 0.7}
-  # Scenes 8-10 revised by Ricky Dec 21, 2026 2:00 AM ET (see revision_v02.md)
-  - {id: L29, text: "Scott clawed back late in the day Sunday.", pause: 0.35}
-  - {id: L30, text: "JewScott hasn't seen a comeback like that since his bar mitzvah DJ played 'Hava Nagila' twice.", tts: "Jew Scott hasn't seen a comeback like that since his bar mitzvah D J played Hava Nagila twice.", pause: 0.9}
-  - {id: L31, text: "One Hail Mary left for Nick, and Mahomes goes soft on the first hike.", pause: 0.55}
-  - {id: L32, text: "He's fucked more people in December than a Long Island dentist who swore he'd call after Hanukkah.", pause: 0.6}
-  - {id: L33, text: "Eight nights of miracles, one premature ending, and Nick's still waiting for someone to finish.", pause: 1.0}
-  - {id: L34, text: "James put Jay to bed.", pause: 0.5}
-  - {id: L35, text: "Josh Allen's 42.54 did the heavy lifting again.", tts: "Josh Allen's forty-two point five four did the heavy lifting again.", pause: 0.35}
-  - {id: L36, text: "At this point James should be listing Josh as a dependent on his taxes.", pause: 0.8}
-  - {id: L37, text: "Jay needed Goff and the Vikings defense to pull off a small biblical miracle.", pause: 0.4}
-  - {id: L38, text: "We're talking water into wine, Oneonta booty call into housewife, and Jared Goff not throwing a pick in a big game.", tts: "We're talking water into wine, Onee-onta booty call into housewife, and Jared Goff not throwing a pick in a big game.", pause: 0.6}
-  - {id: L39, text: "Well, it didn't happen.", pause: 1.0}
-  - {id: L40, text: "My picks: Clearly, JewScott and James move on.", tts: "My picks: Clearly, Jew Scott and James move on.", pause: 0.55}
-  - {id: L41, text: "We are down to the final scumbags of Oneonta.", tts: "We are down to the final scumbags of Onee-onta.", pause: 0.5}
-  - {id: L42, text: "Typically I would say Lyle would prevail, despite his excommunication from Oneonta, despite the plethora of fat girls…", tts: "Typically I would say Lyle would prevail, despite his excommunication from Onee-onta, despite the plethora of fat girls...", pause: 0.45}
-  - {id: L43, text: "but he went to Albany, which is close fatty competition.", pause: 0.9}
-  - {id: L44, text: "See you after Round One, fuckers…", tts: "See you after Round One, fuckers...", pause: 0.4}
-  - {id: L45, text: "where you will get episode 3 of Fantasy Football After Dark, where there is…", tts: "where you will get episode three of Fantasy Football After Dark, where there is...", pause: 0.35}
-  - {id: L46, text: "Zero class. Maximum analytics.", pause: 0.45}
-  - {id: L47, text: "And Rabbbb, the curse is still active, motherfucker.", tts: "And Rab, the curse is still active, motherfucker.", pause: 0.3}
+  - {id: L01, text: "Good evening, Oneonta.", src: [1.74, 3.32], pause: 0.56}
+  - {id: L02, text: "Let's do a regular season recap.", src: [3.88, 5.94], pause: 0.44}
+  - {id: L03, text: "I have the numbers, and frankly, several of you need a refund.", src: [6.38, 10.32], pause: 0.68}
+  - {id: L04, text: "Lyle and EZ went 12-2.", src: [11.0, 14.1], pause: 0.72}
+  - {id: L05, text: "Lyle led the league in scoring against its easiest schedule.", src: [14.82, 18.32], pause: 0.62}
+  - {id: L06, text: "Outstanding numbers, Lyle.", src: [18.94, 21.06], pause: 0.76}
+  - {id: L07, text: "Lovely little velvet-rope schedule.", src: [21.82, 24.38], pause: 1.32}
+  - {id: L08, text: "Shut up, Lyle.", src: [25.7, 27.12], pause: 0.2}
+  - {id: L09, text: "James posted the season's biggest score, 210 points.", src: [27.28, 35.18], pause: 1.6}
+  - {id: L10, text: "16 touchdowns in Week 14, one shy of the league record in 2014.", src: [36.8, 42.22], pause: 1.4}
+  - {id: L11, text: "James, you're not on top of the league.", src: [43.62, 45.82], pause: 0.2}
+  - {id: L12, text: "You're Josh Allen with a dumb team name.", src: [45.96, 48.94], pause: 0.58}
+  - {id: L13, text: "Even Hailee Steinfeld doesn't depend on Josh as much as your roster does.", src: [49.52, 54.48], pause: 1.6}
+  - {id: L14, text: "Jay gave us the lowest scoring points, scored in Week 9 with 58.38.", src: [57.12, 64.06], pause: 0.76}
+  - {id: L15, text: "Somewhere in Florida, a Florida Man read this box score and said,", src: [64.82, 70.22], pause: 0.2}
+  - {id: L16, text: "'Damn, and I thought my week was bad,' and he'd just been arrested for fighting a mailbox.", src: [70.34, 77.18], pause: 1.6}
+  - {id: L17, text: "Chad had the lowest season total.", src: [79.22, 82.14], pause: 0.74}
+  - {id: L18, text: "Dude's been yanking on the wrong udder all season,", src: [82.88, 85.72], pause: 0.2}
+  - {id: L19, text: "and wondering why.", src: [85.82, 87.04], pause: 0.2}
+  - {id: L20, text: "Nothing's coming out.", src: [87.12, 88.5], pause: 1.6}
+  - {id: L21, text: "Rabbbb outscored two playoff teams and still won four games.", src: [90.3, 94.82], pause: 0.58}
+  - {id: L22, text: "That's not bad luck.", src: [95.4, 96.62], pause: 0.3}
+  - {id: L23, text: "That's the Ricky Curse.", src: [96.92, 98.94], pause: 0.94}
+  - {id: L24, text: "You put a cocky-ass bet against Ricky in Week 1,", src: [99.88, 102.76], pause: 0.2}
+  - {id: L25, text: "and the fantasy gods have been keying your car ever since, motherfucker.", src: [102.9, 108.4], pause: 1.6}
+  - {id: L26, text: "LemDaddy faced the toughest schedule and lost 11.", src: [110.64, 114.62], pause: 1.32}
+  - {id: L27, text: "Sorry, Commissioner.", src: [115.94, 116.9], pause: 0.22}
+  - {id: L28, text: "James beat him by 112 points.", src: [117.12, 122.16], pause: 1.6}
+  - {id: L29, text: "And yours truly, Ricky Caliendo, lost by a season.", src: [124.98, 130.38], pause: 0.42}
+  - {id: L30, text: "Oh, wait.", src: [130.8, 131.64], pause: 0.44}
+  - {id: L31, text: "The league's whole-history, record-breaking .02 points.", src: [132.08, 139.56], pause: 0.2}
+  - {id: L32, text: "The smallest victory margin in all of the shitty, degenerate,", src: [139.72, 144.88], pause: 0.68}
+  - {id: L33, text: "Oneonta fantasy footballers.", src: [145.56, 147.1], pause: 0.2}
+  - {id: L34, text: "I finally made the record book.", src: [147.12, 151.34], pause: 1.6}
+  - {id: L35, text: "Unfortunately, it was the obituary section.", src: [153.54, 156.22], pause: 1.04}
+  - {id: L36, text: "While Lyle and EZ get pedicures during their bye weeks,", src: [157.26, 161.74], pause: 0.56}
+  - {id: L37, text: "two actual playoff matchups are fighting for their lives.", src: [162.3, 165.5], pause: 1.6}
+  - {id: L38, text: "Scott clawed his way back late Sunday.", src: [167.64, 171.4], pause: 0.46}
+  - {id: L39, text: "Apparently, the bastard performs better when the heat is on.", src: [171.86, 176.3], pause: 0.82}
+  - {id: L40, text: "One Hail Mary left for Nick, and Mahomes goes soft on the first hike, so he hopes.", src: [182.08, 188.84], pause: 1.6}
+  - {id: L41, text: "Well, Mahomes has fucked more people in December than Long Island dentist who swore he would call after Hanukkah.", src: [190.48, 198.04], pause: 0.56}
+  - {id: L42, text: "Eight nights of miracles, one premature ending, and Nick's still waiting for someone to finish.", src: [198.6, 205.94], pause: 1.6}
+  - {id: L43, text: "James put Jay to bed.", src: [211.32, 213.0], pause: 0.24}
+  - {id: L44, text: "Josh Allen's 42.54 points did the heavy lifting again.", src: [213.24, 220.88], pause: 0.54}
+  - {id: L45, text: "At this point, James should be listing Josh as dependent on his taxes.", src: [221.42, 226.68], pause: 1.36}
+  - {id: L46, text: "Jay needed Goff and Vikings defense to pull off a small biblical miracle.", src: [228.04, 233.62], pause: 1.22}
+  - {id: L47, text: "We're talking. Water into wine.", src: [234.84, 237.82], pause: 0.34}
+  - {id: L48, text: "Oneonta booty calls into housewives.", src: [238.16, 240.76], pause: 0.22}
+  - {id: L49, text: "And Jared Goff ain't throwing a pick in one game?", src: [240.98, 246.1], pause: 0.2}
+  - {id: L50, text: "Nah, that's not happening.", src: [246.3, 248.2], pause: 0.2}
+  - {id: L51, text: "And it didn't.", src: [248.34, 249.36], pause: 1.6}
+  - {id: L52, text: "My picks? Clearly. JewScott and James move on.", src: [251.26, 255.24], pause: 0.32}
+  - {id: L53, text: "We're down to the final four scumbags of Oneonta.", src: [255.56, 258.56], pause: 1.2}
+  - {id: L54, text: "Typically, I would say Lyle would prevail, despite his excommunication from Oneonta.", src: [259.76, 265.33], pause: 1.09}
+  - {id: L55, text: "And despite the plethora of fat girls in Oneonta, surprisingly.", src: [266.42, 270.6], pause: 0.46}
+  - {id: L56, text: "But he went to Albany, which offers some stiff competition in the fatty girl game.", src: [271.06, 277.42], pause: 1.14}
+  - {id: L57, text: "See you after Round One, fuckers.", src: [278.56, 280.9], pause: 0.2}
+  - {id: L58, text: "Where you'll get episode three of Fantasy Football After Dark.", src: [281.1, 285.8], pause: 0.2}
+  - {id: L59, text: "Where there's zero class and maximum analytics.", src: [285.9, 290.84], pause: 1.56}
+  - {id: L60, text: "And Rabbbb, the curse is still active, motherfucker.", src: [292.4, 295.24], pause: 0.84}
