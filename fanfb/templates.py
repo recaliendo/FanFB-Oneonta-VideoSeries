@@ -429,7 +429,7 @@ def endslate(ctx, s, t):
     img.paste(im, ((W - im.width) // 2, 140))
     text(img, (540, 1610), 'NEXT UPDATE', 40, IVORY)
     text(img, (540, 1700), 'END OF PLAYOFF ROUND 1', 58, GOLD, True)
-    text(img, (540, 1800), DISCLOSURE_FULL, 24, IVORY, False, 920)
+    text(img, (540, 1800), ctx.disclosures[1], 24, IVORY, False, 920)
     return img, True
 
 
@@ -452,13 +452,28 @@ DISCLOSURE = 'AI-GENERATED VOICE & LIKENESS  ·  SATIRE'
 DISCLOSURE_FULL = "Host voice and likeness are AI-generated with the host's consent. Satire."
 
 
-def disclosure(img):
-    """Synthetic-media label, shown whenever the AI host is on screen."""
+def host_labels(source, voice):
+    """Keep the likeness disclosure accurate for both the host strip and the slate."""
+    if source == 'camera':
+        if voice != 'host-performance':
+            raise ValueError('Camera footage requires the recorded performance')
+        return ('ON CAMERA  ·  NO AI LIKENESS  ·  SATIRE',
+                'Ricky on camera with his recorded voice. No AI likeness. Satire.')
+    if source != 'synthetic':
+        raise ValueError('Unknown host source')
+    if voice == 'host-performance':
+        return ('RECORDED VOICE  ·  AI LIKENESS  ·  SATIRE',
+                'Recorded voice. AI likeness used with the host’s consent. Satire.')
+    return DISCLOSURE, DISCLOSURE_FULL
+
+
+def disclosure(img, label=DISCLOSURE):
+    """Keep the host label visible on every A-roll shot."""
     d = ImageDraw.Draw(img)
     f = font(24)
-    w = d.textlength(DISCLOSURE, font=f)
+    w = d.textlength(label, font=f)
     d.rounded_rectangle((24, 24, 24 + w + 32, 70), 10, fill=NAVY, outline=GOLD, width=2)
-    d.text((40, 47), DISCLOSURE, font=f, anchor='lm', fill=IVORY)
+    d.text((40, 47), label, font=f, anchor='lm', fill=IVORY)
 
 
 def rail(img):

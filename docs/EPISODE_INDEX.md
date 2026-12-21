@@ -16,7 +16,15 @@ Historical episode timestamps and editable render source for these reference fil
 | 2026-12-20 | Regular season, final standings, Week 15 live playoff snapshot, conditional championship paths | [Season results and bracket](../data/2026/Oneonta_2026_Season_Results_and_Playoff_Bracket.md) | 70 results reconciled; live results not final |
 | 2026-12-20 | Team statistics, team points, head-to-head and all-time record book | [Record book](../data/2026/Oneonta_2026_Record_Book.md) | Supplied Yahoo transcription; historical values not independently verified |
 
-## Episode 2 — Release candidate
+## Episode 2 — v03 camera preparation
+
+**Week 15 · 2026-27 Recap and Wildcard Status Update**
+[December 21, 2026 at 2 AM ET](../episodes/2026-W15-regular-season-recap-wildcard-live/snapshot_2026-12-21.json) · James vs. Jay final, Nick vs. Scott pending Monday night.
+The [60-line performance](../episodes/2026-W15-regular-season-recap-wildcard-live/revision_v03.md) runs 285.88 seconds according to the [handoff](HANDOFF_CODEX_EPISODE_02.md).
+Use the [camera prompter](../README.md#episode-02-status) and align the new footage to that recording.
+[Preparation checks](../episodes/2026-W15-regular-season-recap-wildcard-live/QA.md) are complete. The 15-second comparison, approval and v03 export are pending.
+
+## Episode 2 — v01 archive (superseded)
 
 | Episode ID | Title | Round | Data snapshot | Estimated runtime | Status | Source |
 |---|---|---|---|---:|---|---|
