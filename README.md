@@ -13,7 +13,7 @@ An ongoing mobile-first satirical fantasy football sports broadcast for the Oneo
 | [Brand and style guide](assets/brand/BRAND_GUIDE.md) | Recurring character, visual identity, tone, audio and motion guidance |
 | [Reference asset manifest](assets/references/README.md) | Approved reference videos, technical specifications, checksums and usage |
 | [Episode index](docs/EPISODE_INDEX.md) | Canonical reference releases and ongoing episode tracking |
-| [Episode 2 — Codex execution prompt](episodes/2026-W15-regular-season-recap-wildcard-live/CODEX_PRODUCTION_PROMPT.md) | Latest locked narration, editorial cue sheet, open-source-first performance stack, connector policies, phase gates and renderer implementation plan |
+| [Episode 2 — Codex execution prompt](episodes/2026-W15-regular-season-recap-wildcard-live/CODEX_PRODUCTION_PROMPT.md) | Original production script, editorial cue sheet, open-source-first performance stack, connector policies, phase gates and renderer implementation plan |
 | [2026 season results and bracket](data/2026/Oneonta_2026_Season_Results_and_Playoff_Bracket.md) | 70 verified regular-season results, standings and dated playoff snapshot |
 | [2026 record book](data/2026/Oneonta_2026_Record_Book.md) | 26 Yahoo record tables and source links, including historical records |
 
@@ -28,7 +28,15 @@ The repository is public. Richard explicitly approved publication of the two nam
 
 ## Episode 02 status
 
-**The next review is a 15-second talking-host sample.** The previous host test used different face tracking. Keep the approved narration and render only the same 20–35 second passage with the replacement models. Wait for owner approval before rendering the episode.
+**Ricky will perform the v03 script on camera to his existing recording.** Keep the original audio and sync the new footage line by line. The next review covers 00:25–00:40 only. Hold the full render for approval.
+
+Build the offline reading and recording page from the repository root.
+
+```sh
+python -m fanfb.prompter --episode episodes/2026-W15-regular-season-recap-wildcard-live --output exports/Oneonta_E02_v03_Camera.html
+```
+
+Open the HTML locally. Rehearse with the arrow keys, or load the fixed WAV and timing JSON together. The camera option becomes available after verification. Save the take privately.
 
 - [Production handoff](docs/HANDOFF_CODEX_EPISODE_02.md) covers local inputs, the host recipe and the review order.
 - [Landmark setup](docs/FACE_LANDMARKS.md) covers the CPU worker and the two upstream patches. Keep the GPU tools and private media on the production machine.

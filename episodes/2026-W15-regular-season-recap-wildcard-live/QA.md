@@ -1,5 +1,17 @@
 # Episode 2 verification record
 
+## v03 camera preparation · December 21, 2026 ET
+
+**Awaiting the private files.** The next review is 00:25–00:40, frames 625 through 999 at 25 fps. The recorded v03 audio remains the master. Use the mic on the new camera take only to align the picture.
+
+| Check | Evidence |
+|---|---|
+| CPU and references | Both original SHA-256 values match the reference manifest. FFmpeg decoded both originals. Visual spot checks covered the opening, cards, reactions and end slates. No listening or voice-match certification in this run. |
+| Regression suite | 32 tests passed with the pinned CPU landmark worker enabled. Its probe covered 69 frames from the published references. The two-second CPU smoke test encoded identically twice. |
+| Reading page | All 60 lines matched at 1280×760, 390×844, 320×640 and 844×390 in headless Chromium. Tested via a local browser test origin. A wrong WAV and altered line text were rejected. A simulated camera, mic and silent test WAV exercised local sample capture, playback, saving and decoding. |
+| Graphics | Inspected the schedule, lows, Rabbbb, 0.02 margin, status, two matchups, Mahomes and picks at phone scale. The [Dec 21 capture](snapshot_2026-12-21.json) shows James 163.34 vs. Jay 124.62 final (+38.72). Nick leads Scott 111.30 to 109.38 (+1.92). Scott is projected ahead by 19.81 with Mahomes left. |
+| Pending | Private WAV and alignment verification, camera take, v01 and v02 comparisons, host metrics, listening, sign-off and full episode checks. No v03 host sample or episode was rendered. No SyncNet score. |
+
 ## Phase 1 · private compositor proof v01
 
 **Phase 1 passed for a 19-second excerpt. Episode release remains blocked.** No new media has been published. Source files and test results apply to the Dec 20, 2026 ET production run.
@@ -36,13 +48,13 @@ All 10 standings rows agree with the season results. The four running scores mat
 
 The later projected margins are 1.89 for Scott and 20.59 for James. Verify new data separately for later episodes.
 
-## Next review
+## Earlier review plan (superseded)
 
 Follow the [production handoff](../../docs/HANDOFF_CODEX_EPISODE_02.md). Verify the approved narration and word timings locally. Compare the new 20–35 second sample with the earlier host take before requesting approval. SyncNet score was not measured. A calibrated evaluation requires an authorized synchronized control. Final episode playback, mixing, continuity and owner approval are outstanding.
 
 [Full source script](script.md) · [editorial cues](cues.json) · [standings and dated scores](snapshot.json) · [private asset mapping](assets.json) · [proof configuration](episode.yaml)
 
-## Episode 02 final · v01 (Dec 21, 2026 ET)
+## Episode 02 archive · v01 (Dec 21, 2026 ET)
 
 **Release candidate rendered and checked. Owner playback sign-off is still outstanding.** The MP4 is private: it stays in the gitignored `exports/` folder because the repo is public. Captions and manifest are committed here.
 

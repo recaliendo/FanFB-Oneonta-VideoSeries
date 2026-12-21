@@ -9,7 +9,7 @@ This replaces the Dec 20 handoff. Read [AGENTS.md](../AGENTS.md), the [quality a
 |---|---|
 | Script and graphics | Final on main. The narration is **Ricky's own recorded performance** (60 lines, [revision_v03.md](../episodes/2026-W15-regular-season-recap-wildcard-live/revision_v03.md)). Graphics show the Dec 21 snapshot (before MNF): James 163.34 vs Jay 124.62 FINAL; Nick 111.30 vs Scott 109.38, MNF pending. |
 | Audio | **Fixed and tested** (PRs 17, 18). The narration is built, but Ricky has not yet signed off on the B clip. |
-| Face / host | **Rejected** (v02 15 s sample). Root causes are known. A **direction decision is pending from Ricky** (see below). |
+| Face / host | v02 rejected. Selected path 1(b) below. Use real footage with the fixed v03 voice. |
 | Episode render, QA, final MP4 | Not started for v03. The v01 MP4 (cloned voice) exists locally but is superseded. |
 
 ## Hard rules (from Ricky)
@@ -45,9 +45,21 @@ This replaces the Dec 20 handoff. Read [AGENTS.md](../AGENTS.md), the [quality a
 
 Caption corrections from Ricky are already applied: L14 is "Jay gave us the lowest points scored week with 58.38 during Week 9." and L29 is "And yours truly lost by two hundredths of a point."
 
-## Face: pending decision and the recipe for each option
+## Camera decision · option 1(b)
 
-Ricky has an open card with three options:
+Use [the local prompter](../README.md#episode-02-status) for the full read. Match the 60 lines of the existing take. The page checks the WAV fingerprint, alignment, text and sample count locally. Silent rehearsal has estimated timings only. Keep the new camera mic as a guide for syncing the footage line by line. Do not synthesize facial motion or replace the narration.
+
+When the Jupyter contents root is `/workspace`, the following commands fetch the fixed pair to a fresh directory from a configured checkout with `requirements-pod.lock` installed. Keep the original files and all new video private.
+
+```sh
+python -c "from pathlib import Path; Path('private/v03').mkdir(parents=True)"
+python scripts/pod_run.py get fanfb_private/ricky_take/narration.wav private/v03/narration.wav
+python scripts/pod_run.py get fanfb_private/ricky_take/narration.align.json private/v03/narration.align.json
+```
+
+Frame the head and shoulders in front light. Keep hands clear of the face. Use one earbud and read along at the recorded pace. Save the camera original privately. The short recording mode includes handles around 00:25–00:40. Trim by the master audio clock after alignment. Check picture against the matching unmodified camera frames, with the approved v01 and rejected v02 clips as separate references. Retain the measured gate below.
+
+### Original options for reference
 
 1. **Film himself reading the script** (recommended). Phone video, head and shoulders, front-lit, hands away from the face. No AI on the face at all. Then either:
    - (a) use his new audio, running the same steps 1–3 above on the new file with a new `narration.yaml` `src` map; or
@@ -100,12 +112,12 @@ The 15 s A/B for the photo path has **not** been made yet. It failed at word ali
 
 ## Remaining steps
 
-1. Get Ricky's face decision. Build the 15 s A/B at 0:25–0:40 of the new narration, mastered: the v01 reference, the rejected v02 and the new version. Pass the host_qa gate, then show Ricky.
+1. Verify the v03 pair. Build the mastered 00:25–00:40 comparison with v01, rejected v02 and the new camera cut. Pass the host_qa gate before showing Ricky.
 2. After approval, render the full host at 285.88 s (7147 frames at 25 fps), in sync from frame 0.
 3. Render the episode:
    ```
    python -X utf8 -m fanfb.episode --episode episodes/2026-W15-regular-season-recap-wildcard-live \
-     --narration private/narration.wav --photos private/photos --host private/host/host.mp4 \
+     --narration private/v03/narration.wav --photos private/photos --host private/v03/host.mp4 --host-source camera \
      --output exports/Oneonta_Playoffs_After_Dark_Episode_02_2026_27_Recap_and_Wildcard_Update_v03.mp4
    ```
 4. QA:
