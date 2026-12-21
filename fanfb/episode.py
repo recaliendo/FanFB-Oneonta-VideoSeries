@@ -118,6 +118,8 @@ def srt(caps):
 
 
 HOST_BAND = 1200   # y where the A-roll lower third starts
+# Talking-head renders: 720x792 (LatentSync 256 px) or 1080x1188 (512 px on an upscaled portrait).
+HOST_SIZES = {('h264', 720, 792), ('h264', 1080, 1188)}
 
 
 def check_host(host, narration, align, limit=None):
@@ -136,8 +138,8 @@ def check_host(host, narration, align, limit=None):
     info = json.loads(result.stdout)
     require(info.get('streams'), 'Missing host video stream')
     stream = info['streams'][0]
-    require((stream['codec_name'], stream['width'], stream['height']) == ('h264', 720, 792),
-            'Expected H.264 host at 720x792')
+    require((stream['codec_name'], stream['width'], stream['height']) in HOST_SIZES,
+            'Expected H.264 host at 720x792 or 1080x1188')
     frames = info['frames']
     if limit is None:
         require(len(frames) == expected, f'Expected {expected} host frames, found {len(frames)}')
