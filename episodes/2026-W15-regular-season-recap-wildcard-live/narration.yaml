@@ -6,7 +6,7 @@
 schema: 1
 voice_rate_hint: deadpan, flamboyant, unhurried
 lines:
-  - {id: L01, text: "Good evening, Oneonta.", tts: "Good evening, Oh-nee-ON-tuh.", pause: 0.45}
+  - {id: L01, text: "Good evening, Oneonta.", tts: "Good evening, Onee-onta.", pause: 0.45}
   - {id: L02, text: "Let's do a regular season recap.", pause: 0.3}
   - {id: L03, text: "I have the numbers, and frankly, several of you need a refund.", pause: 0.7}
   - {id: L04, text: "Lyle and EZ went twelve and two.", tts: "Lyle and E Z went twelve and two.", pause: 0.35}
@@ -46,7 +46,7 @@ lines:
   - {id: L38, text: "Josh Allen's 42.54 did the heavy lifting again.", tts: "Josh Allen's forty-two point five four did the heavy lifting again.", pause: 0.35}
   - {id: L39, text: "At this point James should be listing Josh as a dependent on his taxes.", pause: 0.8}
   - {id: L40, text: "Jay needs Goff and the Vikings defense to pull off a small biblical miracle.", pause: 0.4}
-  - {id: L41, text: "We're talking water into wine, Oneonta booty call into housewife, and Jared Goff not throwing a pick in a big game.", tts: "We're talking water into wine, Oh-nee-ON-tuh booty call into housewife, and Jared Goff not throwing a pick in a big game.", pause: 0.5}
+  - {id: L41, text: "We're talking water into wine, Oneonta booty call into housewife, and Jared Goff not throwing a pick in a big game.", tts: "We're talking water into wine, Onee-onta booty call into housewife, and Jared Goff not throwing a pick in a big game.", pause: 0.5}
   - {id: L42, text: "Only one of those has actually happened.", pause: 1.0}
   - {id: L43, text: "My picks: Scott, reluctantly. James, convincingly. Jay, spiritually.", pause: 0.6}
   - {id: L44, text: "See you after Round One.", pause: 0.5}
