@@ -110,6 +110,9 @@ def srt(caps):
     return '\n'.join(f'{i}\n{ts(a)} --> {ts(b)}\n{t}\n' for i, (a, b, t) in enumerate(caps, 1))
 
 
+HOST_BAND = 1200   # y where the A-roll lower third starts
+
+
 class HostReader:
     """Sequential frame source for the A-roll (video) or a still portrait (draft)."""
 
@@ -120,7 +123,13 @@ class HostReader:
         self.proc = None
         cover = f'scale={size[0]}:{size[1]}:force_original_aspect_ratio=increase:flags=lanczos,crop={size[0]}:{size[1]},fps={FPS}'
         if host:
-            self.proc = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(host), '-vf', cover,
+            # The talking-head render is a head-and-shoulders crop (e.g. 720x792). Fill only the band
+            # above the lower third (1080x1200) so the face is scaled ~1.5x, not ~2.4x; everything
+            # below y=1200 is covered by the lower third and caption rail on A-roll frames.
+            top = HOST_BAND
+            band = (f'scale={size[0]}:{top}:force_original_aspect_ratio=increase:flags=lanczos,'
+                    f'crop={size[0]}:{top},pad={size[0]}:{size[1]}:0:0:color=0x0B1527,fps={FPS}')
+            self.proc = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(host), '-vf', band,
                                           '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
         else:
             raw = subprocess.check_output(['ffmpeg', '-nostdin', '-v', 'error', '-ss', '1', '-i', str(STILL_REF),
