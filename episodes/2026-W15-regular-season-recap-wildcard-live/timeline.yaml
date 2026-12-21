@@ -5,6 +5,7 @@
 # Shots are full-frame cutaways; overlays are drawn on top of whatever is on screen.
 schema: 1
 snapshot_label: "DEC 20, 2026 · IN PROGRESS"
+default_lower: ["PLAYOFFS AFTER DARK", "EPISODE 2  /  RICKY CALIENDO"]
 shots:
   # 1 · Opening
   - {from: L02, to: L02:end+0.15, kind: title}

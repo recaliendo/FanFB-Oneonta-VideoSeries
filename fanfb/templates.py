@@ -437,6 +437,13 @@ def lower(img, y, top, bottom, big=False):
             text(img, (54, y + 160), bottom, 38, GOLD, False, 970, 'lm')
 
 
+def rail(img):
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 1430, W, H), fill=NAVY)
+    d.line((0, 1430, W, 1430), GOLD, 3)
+    text(img, (540, 1500), 'ZERO CLASS. MAXIMUM ANALYTICS.', 30, GOLD)
+
+
 def caption(img, words):
     d = ImageDraw.Draw(img)
     f = font(46)

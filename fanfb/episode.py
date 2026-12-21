@@ -212,10 +212,17 @@ def render(episode, narration, photos, output, host=None, limit=None):
             img = Image.blend(draw(prev, t, fi), img, k)
         img = img.copy()
         banner = False
+        if s is None:
+            # The approved portrait carries a burned-in lower third and caption from the reference
+            # edit. A-roll therefore always wears the series lower third and a navy caption rail.
+            active = next((o for o in overlays if o['kind'] == 'lower' and o['_t0'] <= t < o['_t1']), None)
+            top, bottom = (active['top'], active.get('bottom')) if active else ctx.tl['default_lower']
+            T.lower(img, 1200, top, bottom)
+            T.rail(img)
         for o in overlays:
             if o['_t0'] <= t < o['_t1']:
-                if o['kind'] == 'lower' and s is None:      # lower thirds ride on the A-roll only
-                    T.lower(img, 1200, o['top'], o.get('bottom'))
+                if o['kind'] == 'lower':
+                    pass                                         # drawn above for A-roll only
                 elif o['kind'] == 'banner':
                     T.lower(img, 1560, o['text'], None, big=True)
                     banner = True
