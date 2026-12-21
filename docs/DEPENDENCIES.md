@@ -29,3 +29,7 @@ Phase 1 uses Debian's bundled [CMU Flite](https://github.com/festvox/flite) rms 
 The CPU trial read a [mirror](https://github.com/Giskard-AI/giskard-vision-demo/blob/main/face_landmarker.task) with Git blob `c50c845d113e02ac6e3627b8121db7fb9a35bb4b` matching the pinned bundle SHA-256. Setup downloads from Google. Only the two verified TFLite files enter the in-memory runtime bundle. No other networks, model downloads during inference or distributed weights. [Worker requirements](../requirements-landmarks.lock) pin the top-level environment separately from the GPU tools.
 
 Verification used Python 3.12.16 on Linux CPU with no GPU allocation or paid inference. Windows x64 Python 3.12 wheels resolved in a pip dry run. See the [integration and results](FACE_LANDMARKS.md) for coverage and remaining checks.
+
+## Remote GPU Pod runner (Dec 21, 2026)
+
+`scripts/pod_run.py` runs code and moves files on Ricky's RunPod GPU Pod (RTX A5000, 24 GB) through the Jupyter REST API. Install with `pip install -r requirements-pod.lock`. Credentials come only from `JUPYTER_URL` and `JUPYTER_TOKEN` in the environment; never write them into a file or commit. The Pod bills hourly: use it only for GPU work (lip sync, talking-head animation, voice generation, encoding) and tell Ricky when GPU work is done so he can stop it.
