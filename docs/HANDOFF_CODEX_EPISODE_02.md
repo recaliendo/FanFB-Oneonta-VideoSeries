@@ -1,5 +1,7 @@
 # Handoff to Codex: Episode 02 (state as of Dec 20, 2026, 10:31 PM ET)
 
+**Owner update for the next sample.** Follow the [landmark replacement procedure](FACE_LANDMARKS.md) before running the host pipeline. The previous approval only covers the earlier take. Replace the restricted detector and dense landmark weights in every active stage, show the new 15-second sample locally, and wait for approval before the full render.
+
 Brief: `episodes/2026-W15-regular-season-recap-wildcard-live/CODEX_PRODUCTION_PROMPT.md` (the master prompt; still governs).
 Read `AGENTS.md`, `docs/ARCHITECTURE.md` (Phase 3 section) first.
 

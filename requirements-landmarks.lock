@@ -1,0 +1,8 @@
+# CPU landmark worker only. Use a separate Python 3.12 environment.
+mediapipe==0.10.33
+numpy==2.3.5
+opencv-contrib-python==5.1.0.95
+absl-py==2.5.1
+flatbuffers==25.12.19
+matplotlib==3.10.8
+sounddevice==0.5.6
