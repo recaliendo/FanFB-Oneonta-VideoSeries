@@ -14,7 +14,7 @@ E = Path('episodes/2026-W15-regular-season-recap-wildcard-live')
 NARR = yaml.safe_load((E / 'narration.yaml').read_text())
 FACTS = json.loads((E / 'graphics.json').read_text())
 PROMPT = (E / 'CODEX_PRODUCTION_PROMPT.md').read_text()
-REVISION = (E / 'revision_v02.md').read_text()
+REVISION = (E / 'revision_v03.md').read_text()
 RESULTS = next(Path('data/2026').glob('*Results*')).read_text()
 BOOK = next(Path('data/2026').glob('*Book*')).read_text()
 
@@ -35,9 +35,9 @@ def fake_align():
 class Timeline(unittest.TestCase):
     def test_narration_is_locked_dialogue(self):
         block = r'\*\*Narration \(verbatim\):\*\*\n\n“(.*?)”\n'
-        # Scenes 1-7 from the production prompt; scenes 8-10 from Ricky's Dec 21 revision.
-        locked = re.findall(block, PROMPT, re.S)[:7] + re.findall(block, REVISION, re.S)
-        self.assertEqual(len(locked), 10)
+        # v03: the whole episode is Ricky's own recorded performance (revision_v03.md).
+        locked = re.findall(block, REVISION, re.S)
+        self.assertEqual(len(locked), 1)
         self.assertEqual(norm(' '.join(locked)), norm(' '.join(l['text'] for l in NARR['lines'])))
         self.assertEqual(len({l['id'] for l in NARR['lines']}), len(NARR['lines']))
 

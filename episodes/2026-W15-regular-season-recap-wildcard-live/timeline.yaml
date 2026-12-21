@@ -13,41 +13,42 @@ shots:
   # 2 · Regular-season royalty
   - {from: L04, to: L05@easiest, kind: byes, reveal: L05@led}
   - {from: L05@easiest, to: L07:end+0.5, kind: sos}
-  - {from: L08:end+0.25, to: L09-0.1, kind: photo, photo: Lyle, tag: "ARCHIVE · SATIRICAL", banner: "SHUT UP, LYLE!"}
+  - {from: L08@Lyle, to: L09-0.02, kind: photo, photo: Lyle, tag: "ARCHIVE · SATIRICAL", banner: "SHUT UP, LYLE!"}
   # 3 · James
   - {from: L09, to: L10:end+0.2, kind: james, reveal: L10}
   # 4 · Statistical basement
-  - {from: L13, to: L13:end+0.4, kind: jay}
-  - {from: L16, to: L17@wrong, kind: chad}
-  - {from: L17@wrong, to: L17:end+0.8, kind: photo, photo: Chad, tag: "ARCHIVE · SATIRICAL", caption_safe: true}
+  - {from: L14, to: L14:end+0.4, kind: jay}
+  - {from: L17, to: L18@wrong, kind: chad}
+  - {from: L18@wrong, to: L20:end+0.6, kind: photo, photo: Chad, tag: "ARCHIVE · SATIRICAL", caption_safe: true}
   # 5 · Schedule strikes back
-  - {from: L18, to: L19@Ricky, kind: rabbbb}
-  - {from: L19@Ricky, to: L20:end+0.4, kind: curse, photo: Rabbbb2}
-  - {from: L21, to: L22:end+0.5, kind: lemdaddy, reveal: L22}
+  - {from: L21, to: L23@Ricky, kind: rabbbb}
+  - {from: L23@Ricky, to: L25:end+0.4, kind: curse, photo: Rabbbb2}
+  - {from: L26, to: L28:end+0.5, kind: lemdaddy, reveal: L28}
   # 6 · Ricky makes history
-  - {from: L23, to: L24:end+0.4, kind: margin}
-  - {from: L26@obituary, to: L26:end+0.9, kind: photo, photo: Ricky, tag: "SELF-ROAST ARCHIVE · NOT AN OBITUARY"}
+  - {from: L30, to: L32:end+0.4, kind: margin}
+  - {from: L35@obituary, to: L35:end+0.9, kind: photo, photo: Ricky, tag: "SELF-ROAST ARCHIVE · NOT AN OBITUARY"}
   # 7 · Bye-week luxury
-  - {from: L27@Lyle, to: L27@EZ, kind: photo, photo: Lyle, tag: "BYE WEEK LUXURY · SATIRICAL CUTAWAY"}
-  - {from: L27@EZ, to: L27@pedicures, kind: photo, photo: EZ, tag: "BYE WEEK LUXURY · SATIRICAL CUTAWAY"}
-  - {from: L27@pedicures, to: L28@two, kind: twoup, photos: [Lyle, EZ], tag: "BYE WEEK LUXURY · SATIRICAL CUTAWAY"}
-  - {from: L28@two, to: L28:end+0.4, kind: status}
+  - {from: L36@Lyle, to: L36@EZ, kind: photo, photo: Lyle, tag: "BYE WEEK LUXURY · SATIRICAL CUTAWAY"}
+  - {from: L36@EZ, to: L36@pedicures, kind: photo, photo: EZ, tag: "BYE WEEK LUXURY · SATIRICAL CUTAWAY"}
+  - {from: L36@pedicures, to: L37@two, kind: twoup, photos: [Lyle, EZ], tag: "BYE WEEK LUXURY · SATIRICAL CUTAWAY"}
+  - {from: L37@two, to: L37:end+0.4, kind: status}
   # 8 · Nick vs Scott
-  - {from: L29, to: L30:end+0.3, kind: matchup, game: nick_scott}
-  - {from: L31, to: L31:end+0.3, kind: mahomes}
+  - {from: L38, to: L39:end+0.3, kind: matchup, game: nick_scott}
+  - {from: L40, to: L40:end+0.3, kind: mahomes}
   # 9 · James vs Jay
-  - {from: L34, to: L35:end+0.2, kind: matchup, game: james_jay}
+  - {from: L43, to: L44:end+0.2, kind: matchup, game: james_jay}
   # 10 · Picks and close
-  - {from: L40, to: L40:end+0.4, kind: picks}
-  - {from: L42@Lyle, to: L42@despite, kind: photo, photo: Lyle, tag: "ARCHIVE · SATIRICAL"}
-  - {from: L47:end+0.2, to: END, kind: endslate}
+  - {from: L52, to: L52:end+0.4, kind: picks}
+  - {from: L54@Lyle, to: L54@despite, kind: photo, photo: Lyle, tag: "ARCHIVE · SATIRICAL"}
+  - {from: L60:end+0.2, to: END, kind: endslate}
 overlays:
   - {from: L01, to: L03:end, kind: lower, top: "THE REGULAR SEASON AUDIT", bottom: "EPISODE 2  /  RICKY CALIENDO"}
-  - {from: L08, to: L08:end+0.25, kind: banner, text: "SHUT UP, LYLE!"}
-  - {from: L11, to: L12:end, kind: lower, top: "THE OFFENSIVE WEAPON", bottom: "JAMES  /  JOSH ALLEN DEPENDENCY"}
-  - {from: L14, to: L15:end, kind: lower, top: "FLORIDA MAN DESK", bottom: "SATIRE  ·  NOT A REAL NEWS STORY"}
-  - {from: L25, to: L26@obituary, kind: lower, top: "RICKY MAKES HISTORY", bottom: "WEEK 10  /  LOST BY 0.02"}
-  - {from: L32, to: L33:end, kind: lower, top: "MAHOMES ON MONDAY NIGHT", bottom: "NICK  /  NEEDS A HAIL MARY"}
-  - {from: L36, to: L39:end, kind: lower, top: "JAMES 163.34  ·  JAY 124.62", bottom: "FINAL  /  NO BIBLICAL MIRACLE"}
-  - {from: L41, to: L43:end, kind: lower, top: "THE FINAL SCUMBAGS", bottom: "LYLE  /  ALBANY ADJACENT"}
-  - {from: L44, to: L47:end, kind: lower, top: "NEXT UPDATE", bottom: "END OF PLAYOFF ROUND 1"}
+  - {from: L08, to: L08@Lyle, kind: banner, text: "SHUT UP, LYLE!"}
+  - {from: L11, to: L13:end, kind: lower, top: "THE OFFENSIVE WEAPON", bottom: "JAMES  /  JOSH ALLEN DEPENDENCY"}
+  - {from: L15, to: L16:end, kind: lower, top: "FLORIDA MAN DESK", bottom: "SATIRE  ·  NOT A REAL NEWS STORY"}
+  - {from: L29, to: L29:end+0.3, kind: lower, top: "RICKY MAKES HISTORY", bottom: "WEEK 10  /  LOST BY 0.02"}
+  - {from: L33, to: L35@obituary, kind: lower, top: "RICKY MAKES HISTORY", bottom: "WEEK 10  /  LOST BY 0.02"}
+  - {from: L41, to: L42:end, kind: lower, top: "MAHOMES ON MONDAY NIGHT", bottom: "NICK  /  NEEDS A HAIL MARY"}
+  - {from: L45, to: L51:end, kind: lower, top: "JAMES 163.34  ·  JAY 124.62", bottom: "FINAL  /  NO BIBLICAL MIRACLE"}
+  - {from: L53, to: L56:end, kind: lower, top: "THE FINAL SCUMBAGS", bottom: "LYLE  /  ALBANY ADJACENT"}
+  - {from: L57, to: L60:end, kind: lower, top: "NEXT UPDATE", bottom: "END OF PLAYOFF ROUND 1"}
