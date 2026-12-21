@@ -24,14 +24,14 @@ Run from the repository root. The proof is a montage of the greeting and scene 2
 
 Use a new output version for each run. The renderer rejects release mode. Do not use the proof as an approved master.
 
-## Phase 3 · narration-timed episode renderer (Dec 21, 2026, in progress)
+## Phase 3 · narration-timed episode renderer (in progress)
 
-The full edit is timed to the narration, not to clock time, so a new voice take re-times every cut automatically.
+The locked narration and alignment determine the full edit. Episode 02 already has approved takes. Verify the local WAV and timing map before use. Step 1 documents how the files were built and is unnecessary when they are intact.
 
 1. `python -m fanfb.narration --script episodes/<id>/narration.yaml --takes <dir of L01.wav…> --out private/narration.wav [--words words.json]`
    lays one take per locked line end to end with the scripted pauses and writes `narration.align.json` (line and word times). `--scratch` makes a robotic Flite guide for timing tests only.
 2. The lip-synced host is rendered against that exact WAV (Phase 2, laptop GPU).
-3. `python -m fanfb.episode --episode episodes/<id> --narration private/narration.wav --photos private/photos [--host private/host.mp4] --output exports/<name>.mp4`
+3. `python -m fanfb.episode --episode episodes/<id> --narration private/narration.wav --photos private/photos [--host private/host/host.mp4] --output exports/<name>.mp4`
    reads `timeline.yaml` (shots and overlays anchored to lines/words, e.g. `L05@easiest`), draws `fanfb/templates.py` graphics from `snapshot.json` and `graphics.json`, burns captions, masters to −16 LUFS and writes SRT plus a manifest. Without `--host` the export is watermarked DRAFT.
 
 The strength-of-schedule chart is drawn from snapshot.json points against ÷ 14; `tests/test_timeline.py` checks it, the locked dialogue, caption coverage and every graphics fact against the repository data. Photos stay in gitignored `private/photos` with EXIF/GPS stripped; the child in the Ricky archive photo is blurred and desaturated.

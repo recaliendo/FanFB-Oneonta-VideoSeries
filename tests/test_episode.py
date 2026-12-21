@@ -80,6 +80,32 @@ class Episode(unittest.TestCase):
                                     for line in PROMPT.splitlines() if line.startswith('|')))
         self.assertEqual(DATA['picks'],[s['name'],j['name']])
 
+    def test_snapshot_reconciliation(self):
+        season = next(Path('data/2026').glob('*Results*')).read_text(encoding='utf-8')
+        table = season.split('## 2.')[1].split('## 3.')[0]
+        earlier = season.split('## 3.')[1].split('### Quarterfinal outlook')[0]
+        qa = (E/'QA.md').read_text(encoding='utf-8')
+        cues = json.loads((E/'cues.json').read_text(encoding='utf-8'))
+        teams = {row['name']: row for row in DATA['teams']}
+        self.assertEqual(len(teams), 10)
+        for team in teams.values():
+            wins, losses, ties = team['record'].split('-')
+            self.assertEqual(ties, '0')
+            prefix = f"| {team['seed']} | {team['team']} | {wins}–{losses} |"
+            matches = [line for line in table.splitlines() if line.startswith(prefix)]
+            self.assertEqual(len(matches), 1, team['name'])
+            self.assertTrue(matches[0].endswith(f"| {team['pf']} | {team['pa']} |"))
+        for row in DATA['wildcard']:
+            name = row['name']
+            team = teams[name]
+            prefix = f"| {team['seed']} | {team['team']} | {row['actual']} | "
+            matches = [line for line in earlier.splitlines() if line.startswith(prefix)]
+            self.assertEqual(len(matches), 1, name)
+            projection = matches[0][len(prefix):].split(' |')[0]
+            self.assertIn(f"| {name} | {row['actual']} | {projection} | {row['projection']} |", qa)
+            caption = f"{name} {row['actual']} actual / {row['projection']} projected / {row['odds']}%"
+            self.assertTrue(any(caption in cue['edit'] for cue in cues), name)
+
     def test_paths(self):
         for name in ('../episode.mp4','exports/proof.mov','assets/references/test.mp4'):
             with self.assertRaises(ValueError):

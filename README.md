@@ -26,6 +26,14 @@ Study the actual files before producing a new episode; do not substitute a gener
 
 The repository is public. Richard explicitly approved publication of the two named reference renders and two Markdown snapshots, including their league data and recognizable likeness/voice, on December 20, 2026. This authorization is specific to those files, not blanket permission for future private material or new likeness/voice assets. The archival data files retain their original text; any earlier publication-status note reflects their pre-authorization state.
 
+## Episode 02 status
+
+**The next review is a 15-second talking-host sample.** The previous host test used different face tracking. Keep the approved narration and render only the same 20–35 second passage with the replacement models. Wait for owner approval before rendering the episode.
+
+- [Production handoff](docs/HANDOFF_CODEX_EPISODE_02.md) covers local inputs, the host recipe and the review order.
+- [Landmark setup](docs/FACE_LANDMARKS.md) covers the CPU worker and the two upstream patches. Keep the GPU tools and private media on the production machine.
+- [Episode QA](episodes/2026-W15-regular-season-recap-wildcard-live/QA.md) distinguishes the earlier tests, the draft and the dated score snapshots. No final episode has passed review.
+
 ## Renderer status
 
 Read the [architecture and recovery audit](docs/ARCHITECTURE.md) and [runtime requirements](docs/DEPENDENCIES.md). Run `python scripts/smoke.py` to verify the local CPU encoder with a generated two-second fixture. Phase 0 passed. Episode 2 remains in production. Original photos, consent records, voice samples and new renders stay private.

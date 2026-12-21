@@ -1,5 +1,7 @@
 # Runtime audit · 2026-12-20
 
+## Historical Phase 0 and Phase 1 checks
+
 Debian 13 x86-64 CPU workspace, Python 3.12.16, roughly 19 GiB free at preflight. No NVIDIA device, CUDA runtime exposed to PyTorch or usable GPU memory here. No inference or GPU spend. Network access is restricted. GitHub connector used for remote trees and commits.
 
 | Component | Local evidence and use |
@@ -12,7 +14,7 @@ Debian 13 x86-64 CPU workspace, Python 3.12.16, roughly 19 GiB free at preflight
 
 No HyperFrames or Remotion skill was exposed. Use deterministic Python composition. Recheck [Remotion terms](https://www.remotion.dev/pricing) before adoption, including company licensing outside free eligibility. No external SFX, checkpoint, avatar, or font downloads. PyTorch, WhisperX and SyncNet unavailable. No tested model, model license clearance, VRAM estimate or lip-sync score. Verify code and weights separately before enabling any backend. HeyGen returned zero private avatar groups and voices. Adobe available but unused. No dedicated ElevenLabs, Modal or RunPod connector exposed. See the [backend candidates and licensing checklist](../episodes/2026-W15-regular-season-recap-wildcard-live/CODEX_PRODUCTION_PROMPT.md) for the next gate.
 
-Phase 1 uses Debian's bundled [CMU Flite](https://github.com/festvox/flite) rms test voice via FFmpeg for internal timing only. Installed libflite1 copyright grants software use under its included notices. No voice model or software is redistributed. No production voice clearance is inferred. Audio mastering uses FFmpeg loudnorm. No separate noise reduction was needed for these test excerpts. The manifest includes system font checksums. Reproduce on the Debian 13 runtime above with ffmpeg, fonts-dejavu-core and Python 3.12. Confirm flite, loudnorm, libx264, AAC and the rms voice in the installed build. A clean environment needs only the two Python packages in requirements.lock.
+Phase 1 uses Debian's bundled [CMU Flite](https://github.com/festvox/flite) rms test voice via FFmpeg for internal timing only. Installed libflite1 copyright grants software use under its included notices. No voice model or software is redistributed. No production voice clearance is inferred. Audio mastering uses FFmpeg loudnorm. No separate noise reduction was needed for these test excerpts. The manifest includes system font checksums. Reproduce on the Debian 13 runtime above with ffmpeg, fonts-dejavu-core and Python 3.12. Confirm flite, loudnorm, libx264, AAC and the rms voice in the installed build. The current renderer and test suite also import NumPy for narration and landmark geometry. Use Python 3.12 and install the three pinned packages in `requirements.lock`. Keep the separate landmark worker environment isolated.
 
 ## Episode 02 landmark worker
 

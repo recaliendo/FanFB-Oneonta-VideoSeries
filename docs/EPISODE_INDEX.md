@@ -18,9 +18,11 @@ Historical episode timestamps and editable render source for these reference fil
 
 ## Episode 2 — In production
 
-| Episode ID | Title | Round | Data snapshot | Target runtime | Status | Source |
+| Episode ID | Title | Round | Data snapshot | Estimated runtime | Status | Source |
 |---|---|---|---|---:|---|---|
-| 2026-W15-regular-season-recap-wildcard-live | 2026-27 Recap and Wildcard Status Update | Week 15 wildcard | Dec 20, 2026 ET, in progress (exact time not supplied) | ~3:51 | Phase 1 compositor proof · 19s private test · presenter pending · no release | [QA and source](../episodes/2026-W15-regular-season-recap-wildcard-live/QA.md) · [Codex production prompt](../episodes/2026-W15-regular-season-recap-wildcard-live/CODEX_PRODUCTION_PROMPT.md) · [9966a67](https://github.com/recaliendo/FanFB-Oneonta-VideoSeries/commit/9966a67a5a8bce9137bc2edd8c9bce2b6f8cd56a) |
+| 2026-W15-regular-season-recap-wildcard-live | 2026-27 Recap and Wildcard Status Update | Week 15 wildcard | Dec 20, 2026 ET, in progress (exact time not supplied) | ~3:24 including tail | Narration approved · earlier host test approved · replacement sample due before full render · no release | [Handoff](HANDOFF_CODEX_EPISODE_02.md) · [QA and source](../episodes/2026-W15-regular-season-recap-wildcard-live/QA.md) · [Locked brief](../episodes/2026-W15-regular-season-recap-wildcard-live/CODEX_PRODUCTION_PROMPT.md) · [Landmark integration](https://github.com/recaliendo/FanFB-Oneonta-VideoSeries/pull/8) |
+
+The 3:51 cue sheet is the original editorial plan. The approved narration is reported at 201.59 seconds. With the renderer's 2.60-second tail the estimated timeline is 204.19 seconds, or 5,105 frames at 25 fps. Confirm the actual export before recording a release duration.
 
 ## Future episodes
 
