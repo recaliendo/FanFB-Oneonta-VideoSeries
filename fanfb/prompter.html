@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Oneonta • Camera prompter</title>
+<style>
+:root{--navy:#0b1527;--ivory:#fff3d8;--gold:#e4b55e;--slate:#aab8cd;--line:#34445d;--wine:#621627;--scale:1;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--navy);color:var(--ivory);font:16px/1.45 Arial,sans-serif}
+#app{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+header,nav,footer,.row,#controls,.status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,nav,footer{padding:14px clamp(16px,5vw,90px)}
+header{background:linear-gradient(90deg,#781f33,var(--wine));border-bottom:3px solid var(--gold);justify-content:space-between}
+h1,h2,h3,p{margin:0}
+h1{font:bold clamp(22px,3vw,36px) Georgia,serif;letter-spacing:.06em}
+#title{border-left:1px solid #cfa572;padding-left:16px;font:italic 21px Georgia,serif}
+.small,small{font:bold 12px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:var(--gold)}
+button,select,.file,a.download{appearance:none;border:1px solid #536782;border-radius:7px;background:#15243b;color:var(--ivory);padding:10px 15px;font:bold 15px/1.3 Arial;cursor:pointer;min-height:44px;text-align:center;text-decoration:none}
+button:hover,select:hover,.file:hover,a:hover{border-color:var(--gold);filter:brightness(1.14)}
+:focus-visible{outline:3px solid #f7d58a;outline-offset:3px}
+button:disabled,input:disabled,select:disabled{opacity:.46;cursor:default}
+button.active,.primary,a.download{background:var(--gold);border-color:var(--gold);color:#101929}
+button.live{background:#942434;border-color:#ee8090;color:white}
+nav{border-bottom:1px solid var(--line);justify-content:space-between;padding-block:16px}
+#scene{max-width:100%;text-align:left;appearance:auto;font-size:16px}
+#tools,.row{gap:8px}
+#tools{display:flex;align-items:center}
+#read{flex:1;display:flex;align-items:stretch;background:radial-gradient(ellipse at 40% 35%,#13233d,transparent 72%)}
+#desk{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vh,70px) clamp(28px,9vw,180px)}
+#voice{position:relative;max-width:1100px;margin:auto;width:100%}
+#now{font-size:calc(clamp(32px,min(5.1vw,7.5vh),78px)*var(--scale));letter-spacing:-.024em;line-height:1.13;font-weight:700;text-wrap:balance;overflow-wrap:anywhere;margin:16px 0 clamp(20px,4.8vh,52px)}
+#now:before{content:'';border:solid transparent;border-width:.2em 0 .2em .28em;border-left-color:var(--gold);position:absolute;left:-.62em;margin-top:.36em}
+#back,#forward{font-size:28px;line-height:1;min-width:44px;padding-block:4px}
+.filming header,.filming nav,.filming #lens,.filming #controls .row:first-child,.filming #camera,.filming #load,.filming #watch,.filming #save,.filming #note{display:none}
+.filming #desk{padding-top:6vh;justify-content:flex-start}
+.filming #voice{margin:0 auto}
+.filming #controls{justify-content:center}
+#next{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#next{color:var(--slate);font-size:calc(clamp(21px,2.8vw,40px)*var(--scale));line-height:1.24;text-wrap:balance;margin:6px 0 0}
+#voice small{color:var(--slate)}
+#lens{align-self:center;margin:0 4vw 0 0;width:min(25vw,290px)}
+video{width:100%;background:#050b14;border-radius:8px;max-height:55vh}
+#preview{aspect-ratio:10/11;object-fit:cover;transform:scaleX(-1);outline:2px solid var(--gold)}
+#lens p,footer p,dialog p{color:#c8d2df;font-size:15px}
+footer{flex-direction:column;align-items:stretch;border-top:1px solid var(--line);background:#0a1220;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.status,#controls{justify-content:space-between}
+#play{min-width:132px}
+#meter{width:100%;margin:6px 0 2px;accent-color:var(--gold);cursor:pointer}
+#clock{font:600 14px monospace;letter-spacing:.03em}
+#note{flex:1;min-width:min(290px,100%);font-size:14px}
+#note.error{color:#ffb3af}
+#count{position:fixed;inset:0;display:grid;place-items:center;background:#060c17ed;font:bold 140px Georgia;color:var(--gold)}
+dialog{padding:24px;background:#102039;color:var(--ivory);border:1px solid var(--gold);border-radius:12px;width:min(520px,92vw)}
+dialog::backdrop{background:#030810cf}
+h2{font:700 28px Georgia;color:var(--ivory)}
+h3{font-size:18px;color:var(--gold);margin:18px 0 5px}
+dialog p{margin:8px 0 16px}
+#script{display:none}
+@media(max-width:740px){
+  #title,#sectionLabel{display:none}
+  header,nav,footer{padding:12px 16px;gap:10px}
+  #tools{gap:4px}
+  button,select,.file,a.download{padding:9px 10px;font-size:14px}
+  nav .row{flex:1;min-width:0}
+  #scene{width:100%;min-width:0;font-size:14px}
+  #desk{padding:35px 28px 35px 34px}
+  #now{font-size:calc(clamp(27px,7.7vw,45px)*var(--scale))}
+  #next{font-size:calc(21px*var(--scale))}
+  #read{flex-direction:column}
+  #lens{width:100%;display:flex;align-items:center;gap:16px;padding:0 16px 16px;margin:0}
+  #preview{width:90px}
+  #controls .row{width:100%;justify-content:center;gap:5px}
+  #controls{gap:6px}
+  #controls .row:nth-child(2) button{flex:1 0 auto}
+  #load{flex-shrink:1!important}
+  #edition{font-size:10px;letter-spacing:.04em}
+  #back,#forward{min-width:37px}
+  #clock{font-size:12px}
+  #mode{max-width:55%;font-size:10px}
+  #play{min-width:0;flex:1}
+  .status{gap:6px}
+  .small,small{font-size:11px;letter-spacing:.08em}
+  #note{font-size:13px}
+}
+@media(max-height:560px){header{display:none}nav,footer{padding-block:6px;gap:6px}#desk{padding-block:14px}#now{margin:4px 0 12px}#next{font-size:20px}}
+@media(max-height:730px) and (max-width:740px){
+  #desk{padding-block:12px}
+  #now{font-size:calc(24px*var(--scale));margin:6px 0 10px}
+  #next{font-size:18px}
+  #note{font-size:12px}
+  #controls .row:nth-child(2) button{font-size:12px;padding:8px 6px}
+  #next{-webkit-line-clamp:1}
+  header,nav,footer{padding-block:7px;gap:6px}
+  #review{font-size:12px}
+}
+@media(min-width:741px) and (max-height:850px){
+  #desk{padding-block:20px}
+  #now{font-size:calc(clamp(28px,min(4.5vw,6.55vh),58px)*var(--scale));margin-bottom:18px}
+  #next{font-size:calc(3.6vh*var(--scale))}
+}
+@media(min-width:741px) and (max-height:470px){
+  #desk{padding-block:8px}
+  #now{margin:5px 0 10px}
+}
+@media print{
+  #app,dialog,#count{display:none!important}
+  body{background:white;color:#101829}
+  #script{display:block;font:14pt/1.3 Arial}
+  #script h2,#script h3{color:#621627;break-after:avoid}
+  #script p{margin:6pt 0;break-inside:avoid}
+  #script b{font:10pt monospace;color:#70421a}
+  #script section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="row"><h1>ONEONTA</h1><span id="title"></span></div>
+  <span class="small" id="edition"></span>
+</header>
+<nav>
+  <div class="row"><label class="small" for="scene" id="sectionLabel">Scene</label><select id="scene" aria-label="Jump to scene"></select></div>
+  <div id="tools"><button id="smaller" aria-label="Smaller text">A−</button><button id="larger" aria-label="Larger text">A+</button><button id="guide">Guide</button></div>
+</nav>
+<main id="read">
+  <div id="desk"><div id="voice">
+    <div class="small" id="line"></div>
+    <p id="now"></p>
+    <small id="nextLabel">Up next</small>
+    <p id="next"></p>
+  </div></div>
+  <aside id="lens" hidden><video id="preview" autoplay muted playsinline></video>
+    <p id="spec"></p></aside>
+</main>
+<footer>
+  <div>
+    <div class="status"><span class="small" id="mode">Silent rehearsal · approximate pace</span><span id="clock"></span></div>
+    <input id="meter" type="range" aria-label="Script position" min="0" step="0.01" value="0">
+  </div>
+  <div id="controls">
+    <div class="row"><button id="back" aria-label="Previous line">&#x2039;</button>
+      <button class="primary" id="play">Rehearse</button>
+      <button id="forward" aria-label="Next line">&#x203a;</button>
+      <button id="review" aria-pressed="false">00:25 – 00:40</button></div>
+    <div class="row">
+      <button id="load">Load v03 audio + timing</button>
+      <input hidden type="file" id="files" accept=".wav,.json" multiple>
+      <button id="camera" disabled>Camera + mic</button>
+      <button id="record" hidden>Record</button>
+    </div>
+  </div>
+  <div class="row"><p role="status" id="note">Use the arrows to step through the script. Load narration.wav and narration.align.json together for the recorded pace.</p>
+    <button id="watch" hidden>Watch take</button><a id="save" class="download" hidden>Save take</a>
+  </div>
+</footer>
+</div>
+<div id="count" hidden></div>
+<dialog id="help">
+  <h2>Ricky’s camera guide</h2>
+  <h3>1 &nbsp; Rehearse the read</h3>
+  <p>Space starts and pauses. The arrow keys move one line. Use the scene menu for pickups. Silent rehearsal uses estimated timing. The 15-second button isolates the review window.</p>
+  <h3>2 &nbsp; Load your performance</h3>
+  <p>Select the fixed narration.wav and narration.align.json together. This page checks the audio fingerprint and all script lines locally. Listen through one earbud and speak along with the recording.</p>
+  <h3>3 &nbsp; Film the full take</h3>
+  <p>Use front lighting and set the lens at eye level. Center your head and shoulders and keep your hands away from your face. Choose Camera + mic for a preview, then Record. The full read starts at the beginning after a three-second count. Review mode records the short passage with two seconds of lead-in and tail.</p>
+  <p>The mic is a sync guide. Your original voice stays in the edit. Save the video before closing. Nothing uploads. You can also run this prompt next to a separate phone camera and use its native camera app.</p>
+  <div class="row"><button id="closeHelp" class="primary">Back to script</button><button id="print">Print script</button></div>
+</dialog>
+<dialog id="playback"><h2>Camera take</h2><video id="result" playsinline controls></video><p>This is the raw camera and mic recording. Save it before leaving this page.</p><button id="closePlayer">Close</button></dialog>
+<article id="script"></article>
+<noscript>Open the downloaded file in a browser with JavaScript enabled to use the prompter.</noscript>
+<script id="data" type="application/json"><!--PROMPT_DATA--></script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const data = JSON.parse(el('data').textContent);
+const {lines, review, duration, sections} = data;
+const pad = n => String(n).padStart(2,'0');
+const stamp = t => pad(Math.floor(t/60)) + ':' + pad(Math.floor(t%60));
+const text = (id,value) => { el(id).textContent = value; };
+const note = (message,error=false) => {
+  text('note',message);
+  el('note').classList.toggle('error',error);
+};
+let index = -1, position = 0, scale = 1, short = false, busy = false;
+let context, guide, source, stream, recorder, run, unsaved = false;
+let range = [0,duration];
+const now = () => guide ? context.currentTime : performance.now()/1000;
+const recording = () => recorder && recorder.state !== 'inactive';
+const totalWeight = lines.reduce((s,l) => s+l.weight,0);
+let cumulative = 0;
+let times = lines.map(l => {
+  const start = duration*cumulative/totalWeight;
+  cumulative += l.weight;
+  return {start};
+});
+function append(parent,tag,value) {
+  const child = document.createElement(tag);
+  child.textContent = value;
+  parent.append(child);
+  return child;
+}
+text('title',data.title);
+text('edition',data.edition+'  ·  '+data.version);
+text('review',review.map(stamp).join(' – '));
+const paper = el('script');
+append(paper,'h2','Oneonta  /  '+data.title+'  ·  '+data.edition+'  ·  '+data.version);
+let section, number = 0;
+lines.forEach((l,i) => {
+  if (sections[l.id]) {
+    const title = pad(++number)+'   '+sections[l.id];
+    el('scene').add(new Option(title,i));
+    section = append(paper,'section','');
+    append(section,'h3',title);
+  }
+  const row = append(section,'p','');
+  append(row,'b',l.id+'   ');
+  row.append(l.text);
+});
+function updateButtons() {
+  const filming = recording(), blocked = filming || busy;
+  el('app').classList.toggle('filming',!!filming);
+  if (filming) window.scrollTo(0,0);
+  for (const key of ['scene','play','review','forward','back','meter','load','camera','guide','watch'])
+    el(key).disabled = !!blocked;
+  el('camera').disabled = !!blocked || !guide;
+  el('record').hidden = !stream;
+  el('record').disabled = busy;
+  el('record').classList.toggle('live', !!filming);
+  text('record',filming ? 'Stop & keep' : short ? 'Record sample' : 'Record full take');
+  text('camera',stream ? 'Close camera' : 'Camera + mic');
+  text('play',run ? 'Pause' : guide ? 'Play take' : 'Rehearse');
+  text('mode',filming ? '● Recording' : guide ? 'Verified v03 · recorded pace' : 'Silent rehearsal · approximate pace');
+  el('review').classList.toggle('active',short);
+  el('review').setAttribute('aria-pressed',String(short));
+  el('meter').min = range[0];
+  el('meter').max = range[1];
+}
+function paint(t) {
+  position = t;
+  el('meter').value = t;
+  text('clock',stamp(t)+' / '+stamp(Math.round(range[1])));
+  let i = times.length-1;
+  while (i>0 && times[i].start>t+0.0001) i--;
+  if (i !== index) {
+    index = i;
+    for (const option of el('scene').options)
+      if (Number(option.value) <= i) el('scene').value = option.value;
+    text('line','Line '+pad(i+1)+' / '+lines.length);
+    text('now',lines[i].text);
+    text('next',lines[i+1]?.text ?? 'Hold your gaze for two beats.');
+    text('nextLabel',lines[i+1] ? 'Up next' : 'End of read');
+    if (times[i].timing === 'aligned') {
+      el('now').replaceChildren();
+      times[i].words.forEach((w,j) => {
+        if (j) el('now').append(' ');
+        append(el('now'),'span',w.w);
+      });
+    }
+  }
+  if (times[i].timing === 'aligned') {
+    times[i].words.forEach((w,j) => {
+      el('now').children[j].style.color = w.start <= t && t < w.end ? 'var(--gold)' : '';
+    });
+  }
+}
+function stop() {
+  if (run) cancelAnimationFrame(run.tick);
+  run = null;
+  if (source) { source.stop(); source.disconnect(); source = null; }
+  el('count').hidden = true;
+  if (recording()) { busy = true; recorder.stop(); }
+  updateButtons();
+}
+function frame() {
+  const elapsed = now()-run.epoch;
+  el('count').hidden = elapsed >= 0;
+  if (elapsed < 0) text('count',Math.ceil(-elapsed));
+  paint(Math.min(run.end,run.start+Math.max(0,elapsed)));
+  if (elapsed >= run.end-run.start+run.tail) {
+    stop();
+    return;
+  }
+  run.tick = requestAnimationFrame(frame);
+}
+function begin(start,end,delay=0,tail=0) {
+  run = {start,end,epoch:now()+delay,tail};
+  if (guide) {
+    source = context.createBufferSource();
+    source.buffer = guide;
+    source.connect(context.destination);
+    source.start(run.epoch,start,end-start);
+  }
+  updateButtons();
+  frame();
+}
+function seek(t,limit=false) {
+  stop();
+  short = limit;
+  range = short ? review : [0,duration];
+  updateButtons();
+  paint(Math.max(range[0],Math.min(t,range[1])));
+}
+async function play() {
+  if (run) { stop(); return; }
+  if (guide) await context.resume();
+  if (!run && !recording()) begin(position >= range[1] ? range[0] : position,range[1]);
+}
+function step(n) {
+  const i = Math.min(lines.length-1,Math.max(0,index+n));
+  seek(i ? times[i].start : 0);
+}
+el('play').onclick = play;
+el('back').onclick = () => step(-1);
+el('forward').onclick = () => step(1);
+el('review').onclick = () => seek(short ? 0 : review[0],!short);
+el('scene').onchange = e => seek(+e.target.value ? times[+e.target.value].start : 0);
+el('meter').oninput = e => seek(+e.target.value,short);
+function resize(n) {
+  scale = Math.min(1.45,Math.max(0.65,scale+n));
+  document.documentElement.style.setProperty('--scale',scale);
+}
+el('smaller').onclick = () => resize(-.1);
+el('larger').onclick = () => resize(.1);
+el('guide').onclick = () => { stop(); el('help').showModal(); };
+el('closeHelp').onclick = () => el('help').close();
+el('print').onclick = () => { el('help').close(); window.print(); };
+document.addEventListener('keydown',e => {
+  if (busy || e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return;
+  if (e.key === 'Escape' && recording()) { stop(); return; }
+  if (recording() || e.target.matches('select,input,a') || (e.key === ' ' && e.target.matches('button:focus-visible') && e.target.id !== 'play') || e.repeat) return;
+  if (['ArrowLeft','ArrowRight',' '].includes(e.key)) {
+    e.preventDefault();
+    if (e.key === ' ') play();
+    else step(e.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
+function checkMap(map) {
+  const valid = map.voice === 'host-performance' && map.sample_rate === 48000 &&
+    Number.isInteger(map.samples) && Math.abs(map.samples/48000-duration)<.001 &&
+    map.duration === duration && Array.isArray(map.lines) && map.lines.length === lines.length &&
+    map.lines.every((line,i) => {
+      const {start,end,words} = line;
+      return line.id === lines[i].id && line.text === lines[i].text &&
+        Number.isFinite(start) && Number.isFinite(end) && start >= 0 && start < end &&
+        end <= duration && (!i || start >= map.lines[i-1].end) &&
+        Array.isArray(words) && words.map(w=>w.w).join(' ') === line.text &&
+        words.every(w => Number.isFinite(w.start) && Number.isFinite(w.end) && w.start <= w.end &&
+                          w.start >= start-.051 && w.end <= end+.051);
+    });
+  if (!valid) throw Error('Timing file differs from the locked performance. Load the matching v03 alignment.');
+}
+el('load').onclick = () => { stop(); el('files').click(); };
+el('files').onchange = async event => {
+  const files = [...event.target.files];
+  event.target.value = '';
+  if (!files.length) return;
+  stop();
+  closeCamera();
+  busy = true;
+  updateButtons();
+  note('Checking the performance on this device…');
+  try {
+    const audio = files.find(f=>/\.wav$/i.test(f.name));
+    const timing = files.find(f=>/\.json$/i.test(f.name));
+    if (files.length !== 2 || !audio || !timing) throw Error('Select both the WAV and its alignment JSON together.');
+    if (!window.crypto?.subtle) throw Error('Open the downloaded HTML in a current browser with local file support.');
+    const bytes = await audio.arrayBuffer();
+    const hash = await crypto.subtle.digest('SHA-256',bytes);
+    const hex = [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,'0')).join('');
+    if (hex !== data.sha256) throw Error('Different audio cut. Choose the fixed v03 narration from the Pod.');
+    const map = JSON.parse(await timing.text());
+    checkMap(map);
+    context ??= new AudioContext({sampleRate:48000});
+    const decoded = await context.decodeAudioData(bytes);
+    if (decoded.length !== map.samples || decoded.numberOfChannels !== 1)
+      throw Error('The recording and timing file disagree.');
+    times = map.lines;
+    guide = decoded;
+    index = -1;
+    seek(0);
+    note('Verified. Use one earbud. Choose Camera + mic to frame yourself, then Record full take.');
+  } catch (err) {
+    note(err.message+(guide ? ' The previous verified pair is still loaded.' : ''),true);
+  } finally {
+    busy = false;
+    updateButtons();
+  }
+};
+function closeCamera() {
+  if (stream) stream.getTracks().forEach(track => track.stop());
+  stream = null;
+  el('preview').srcObject = null;
+  el('lens').hidden = true;
+  updateButtons();
+}
+el('camera').onclick = async () => {
+  stop();
+  if (stream) { closeCamera(); note('Camera and mic are off.'); return; }
+  if (!guide || !navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+    note('Use a separate camera and play the verified audio here.',true);
+    return;
+  }
+  busy = true;
+  updateButtons();
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video:{width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:25},facingMode:'user'},audio:true
+    });
+    el('preview').srcObject = stream;
+    const video = stream.getVideoTracks()[0];
+    const s = video.getSettings();
+    text('spec',s.width+' × '+s.height+'  ·  Center your head and shoulders. This crop is a guide.');
+    el('lens').hidden = false;
+    stream.getTracks().forEach(track => track.onended = () => {
+      stop();
+      closeCamera();
+      note('Camera or mic disconnected. Check the partial take before continuing.',true);
+    });
+    note('Preview only. Use front lighting. Keep your hands below your chin and speak along with one earbud.');
+  } catch {
+    closeCamera();
+    note('Camera or mic unavailable. Try a separate phone camera with the audio playing here.',true);
+  } finally {
+    busy = false;
+    updateButtons();
+  }
+};
+el('record').onclick = async () => {
+  if (recording()) { stop(); return; }
+  if (!guide || !stream || busy) return;
+  if (unsaved && !confirm('The previous take is unsaved. Replace it?')) return;
+  stop();
+  busy = true;
+  updateButtons();
+  try {
+    await context.resume();
+    const type = ['video/mp4;codecs=avc1.42E028,mp4a.40.2','video/webm;codecs=vp8,opus','video/mp4','video/webm']
+      .find(x=>MediaRecorder.isTypeSupported(x));
+    const options = {videoBitsPerSecond:7000000};
+    if (type) options.mimeType = type;
+    const take = new MediaRecorder(stream,options);
+    const parts = [];
+    let failed = false;
+    take.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+    take.onerror = () => { failed = true; stop(); };
+    take.onstop = () => {
+      if (run) stop();
+      closeCamera();
+      busy = false;
+      recorder = null;
+      updateButtons();
+      if (!parts.length) { note('No video captured. Try your phone camera.',true); return; }
+      const mime = parts[0].type || take.mimeType;
+      const blob = new Blob(parts,{type:mime});
+      if (!el('save').hidden) URL.revokeObjectURL(el('save').href);
+      el('result').src = el('save').href = URL.createObjectURL(blob);
+      el('save').download = 'Oneonta_'+data.version+'_'+(short?'sample':'camera')+
+        '_'+Date.now()+(mime.includes('mp4')?'.mp4':'.webm');
+      unsaved = true;
+      el('save').hidden = el('watch').hidden = false;
+      note((failed ? 'Interrupted recording. ' : '')+'Check playback and save the raw take. Camera and mic are off.',failed);
+    };
+    recorder = take;
+    take.start(1000);
+    busy = false;
+    note('Recording locally. Speak along with the voice. Press Escape to stop early.');
+    begin(short ? Math.max(0,review[0]-2) : 0,short ? Math.min(duration,review[1]+2) : duration,3,2);
+  } catch {
+    busy = false;
+    stop();
+    closeCamera();
+    note('Could not start recording. Use your phone camera and play the audio here.',true);
+  }
+};
+el('save').onclick = () => { unsaved = false; };
+el('watch').onclick = () => { stop(); el('playback').showModal(); };
+el('closePlayer').onclick = () => el('playback').close();
+el('playback').onclose = () => el('result').pause();
+window.addEventListener('beforeunload',event => {
+  if (recording() || unsaved) { event.preventDefault(); event.returnValue = true; }
+});
+document.addEventListener('visibilitychange',() => {
+  if (document.hidden && (recording() || run)) {
+    stop();
+    note('Playback interrupted. Check your place before restarting.',true);
+  }
+});
+window.addEventListener('pagehide',() => { stop(); closeCamera(); });
+seek(0);
+</script>
+</body>
+</html>
