@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1920
-FONTS = Path('/usr/share/fonts/truetype/dejavu')
+FONTS = Path(__file__).resolve().parent.parent / 'assets/fonts'   # vendored DejaVu, see DejaVu-LICENSE.txt
 SAFE_BOTTOM = 1640          # graphics stay above the caption band
 NAVY, BURG, GOLD, IVORY, SLATE = '#0B1527', '#621627', '#E4B55E', '#FFF3D8', '#52647B'
 PANEL = '#14223A'
@@ -19,11 +19,7 @@ PANEL = '#14223A'
 
 @lru_cache(None)
 def font(size, serif=False):
-    name = 'DejaVuSerifCondensed-Bold.ttf' if serif else 'DejaVuSans-Bold.ttf'
-    path = FONTS / name
-    if not path.exists():
-        path = FONTS / ('DejaVuSerif-Bold.ttf' if serif else 'DejaVuSans-Bold.ttf')
-    return ImageFont.truetype(str(path), size)
+    return ImageFont.truetype(str(FONTS / ('DejaVuSerif-Bold.ttf' if serif else 'DejaVuSans-Bold.ttf')), size)
 
 
 def text(img, xy, s, size, fill=IVORY, serif=False, limit=960, anchor='mm'):

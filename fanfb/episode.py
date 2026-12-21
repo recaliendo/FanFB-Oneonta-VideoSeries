@@ -246,6 +246,7 @@ def render(episode, narration, photos, output, host=None, limit=None):
         host=dict(file=Path(host).name, sha256=digest(host)) if host else 'still portrait from approved reference',
         photos={k: digest(v) for k, v in ctx.photo_files.items()},
         code={str(p.relative_to(ROOT)): digest(p) for p in sorted((ROOT / 'fanfb').glob('*.py'))},
+        fonts={p.name: digest(p) for p in sorted(T.FONTS.glob('*.ttf'))},
         episode={p.name: digest(p) for p in sorted(ep.glob('*')) if p.suffix in ('.yaml', '.json')},
         shots=[{k: v for k, v in s.items() if k in ('kind', 'from', 'to', '_t0', '_t1', 'photo', 'photos')} for s in shots],
         ffmpeg=subprocess.check_output(['ffmpeg', '-version'], text=True).splitlines()[0], cost_usd=0)
