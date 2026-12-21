@@ -1,0 +1,266 @@
+"""Full-episode renderer: narration-timed edit of host A-roll, cutaways and captions.
+
+  python -m fanfb.episode --episode episodes/<id> --narration private/narration.wav \
+      --photos private/photos [--host private/host.mp4] --output exports/<name>.mp4
+
+--narration must have its .align.json beside it (fanfb.narration writes both).
+--host is the lip-synced presenter video rendered against that exact narration WAV.
+Without --host the A-roll is the approved still portrait and the export is marked DRAFT.
+"""
+import argparse
+import json
+import re
+import subprocess
+from datetime import datetime, timezone
+from decimal import Decimal as D
+from pathlib import Path
+
+import yaml
+from PIL import Image, ImageDraw, ImageFilter
+
+from . import templates as T
+from .config import digest, require, ROOT
+from .voice import master_filter
+
+FPS = 25
+STILL_REF = ROOT / 'assets/references/Oneonta_Playoffs_Ricky_Flamboyant_Edition.mp4'
+
+
+class Ctx:
+    def __init__(self, ep, photos, align):
+        self.data = json.loads((ep / 'snapshot.json').read_text())
+        self.facts = json.loads((ep / 'graphics.json').read_text())
+        self.tl = yaml.safe_load((ep / 'timeline.yaml').read_text())
+        self.snapshot_label = self.tl['snapshot_label']
+        self.align = align
+        self.lines = {l['id']: l for l in align['lines']}
+        self.photos_dir = Path(photos)
+        self._photos = {}
+        self.photo_files = {}
+
+    def team(self, name):
+        return next(t for t in self.data['teams'] if t['name'] == name)
+
+    def schedule(self):
+        return sorted((round(D(t['pa']) / self.data['weeks'], 2), t['name']) for t in self.data['teams'])
+
+    def league_avg(self):
+        teams = self.data['teams']
+        return round(sum(D(t['pa']) for t in teams) / (len(teams) * self.data['weeks']), 2)
+
+    def game(self, key):
+        wc = {w['name']: w for w in self.data['wildcard']}
+        return {'nick_scott': (wc['Nick'], wc['Scott']), 'james_jay': (wc['James'], wc['Jay'])}[key]
+
+    def photo(self, key):
+        if key not in self._photos:
+            hits = sorted(self.photos_dir.glob(key + '.*'))
+            require(hits, f'Missing photo {key} in {self.photos_dir}')
+            self.photo_files[key] = hits[0]
+            self._photos[key] = Image.open(hits[0]).convert('RGB')
+        return self._photos[key]
+
+    def at(self, anchor, end):
+        """Resolve 'L05', 'L05:end', 'L05@word', 'L05@word:end' (+/- seconds) to seconds."""
+        if anchor == 'END':
+            return end
+        m = re.fullmatch(r"(L\d+)(?:@([\w'’-]+))?(:end)?([+-][\d.]+)?", anchor)
+        require(m, f'Bad anchor {anchor}')
+        line = self.lines[m.group(1)]
+        if m.group(2):
+            key = m.group(2).lower()
+            w = next((w for w in line['words'] if re.sub(r'[^\w\'’-]', '', w['w'].lower()).startswith(key)), None)
+            require(w, f'Word {key} not in {line["id"]}')
+            t = w['end'] if m.group(3) else w['start']
+        else:
+            t = line['end'] if m.group(3) else line['start']
+        return t + float(m.group(4) or 0)
+
+    def since(self, spec, key, t):
+        if key not in spec:
+            return None
+        r = self.at(spec[key], self.duration) - spec['_t0']
+        return None if t < r else t - r
+
+
+def chunks(align, limit=58):
+    """Caption phrases: split each line at punctuation/limit, keeping word timings."""
+    out = []
+    for line in align['lines']:
+        cur = []
+        for w in line['words']:
+            cur.append(w)
+            text = ' '.join(x['w'] for x in cur)
+            if len(text) > limit or (w['w'][-1] in '.?!,…:' and len(text) > 28 and w is not line['words'][-1]):
+                out.append(cur)
+                cur = []
+        if cur:
+            out.append(cur)
+    res = []
+    for i, c in enumerate(out):
+        end = out[i + 1][0]['start'] if i + 1 < len(out) and out[i + 1][0]['start'] - c[-1]['end'] < 0.6 else c[-1]['end'] + 0.25
+        res.append((c[0]['start'], end, ' '.join(x['w'] for x in c)))
+    return res
+
+
+def srt(caps):
+    def ts(s):
+        ms = round(s * 1000)
+        return f'{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}'
+    return '\n'.join(f'{i}\n{ts(a)} --> {ts(b)}\n{t}\n' for i, (a, b, t) in enumerate(caps, 1))
+
+
+class HostReader:
+    """Sequential frame source for the A-roll (video) or a still portrait (draft)."""
+
+    def __init__(self, host, size=(T.W, T.H)):
+        self.size = size
+        self.idx = -1
+        self.cur = None
+        self.proc = None
+        cover = f'scale={size[0]}:{size[1]}:force_original_aspect_ratio=increase:flags=lanczos,crop={size[0]}:{size[1]},fps={FPS}'
+        if host:
+            self.proc = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(host), '-vf', cover,
+                                          '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
+        else:
+            raw = subprocess.check_output(['ffmpeg', '-nostdin', '-v', 'error', '-ss', '1', '-i', str(STILL_REF),
+                                           '-frames:v', '1', '-vf', cover, '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'])
+            self.still = Image.frombytes('RGB', size, raw)
+            # The reference still carries a burned-in caption; soften it so draft captions read cleanly.
+            band = self.still.crop((0, 1640, size[0], size[1])).filter(ImageFilter.GaussianBlur(28))
+            self.still.paste(band, (0, 1640))
+
+    def frame(self, i):
+        if not self.proc:
+            return self.still
+        n = self.size[0] * self.size[1] * 3
+        while self.idx < i:
+            buf = self.proc.stdout.read(n)
+            if len(buf) < n:            # host shorter than narration: hold last frame
+                break
+            self.cur = Image.frombytes('RGB', self.size, buf)
+            self.idx += 1
+        require(self.cur is not None, 'Host video has no frames')
+        return self.cur
+
+
+def render(episode, narration, photos, output, host=None, limit=None):
+    ep = Path(episode)
+    narration = Path(narration)
+    align = json.loads(narration.with_suffix('.align.json').read_text())
+    ctx = Ctx(ep, photos, align)
+    duration = align['duration'] + 2.6          # end slate tail after the last line
+    ctx.duration = duration
+    frames_total = round(duration * FPS)
+    if limit:
+        frames_total = min(frames_total, round(limit * FPS))
+    shots = []
+    for s in ctx.tl['shots']:
+        s = dict(s)
+        s['_t0'], s['_t1'] = ctx.at(s['from'], duration), ctx.at(s['to'], duration)
+        require(s['_t1'] > s['_t0'], f"Empty shot {s}")
+        require(s['kind'] in T.SHOTS, f"Unknown shot {s['kind']}")
+        shots.append(s)
+    for a, b in zip(shots, shots[1:]):
+        require(a['_t1'] <= b['_t0'] + 1e-6, f"Overlapping shots {a['kind']} / {b['kind']}")
+    for s in shots:                              # preflight: every referenced photo exists
+        for key in [s.get('photo')] + list(s.get('photos', [])) + (['Crest'] if s['kind'] == 'endslate' else []):
+            if key:
+                ctx.photo(key)
+    overlays = [dict(o, _t0=ctx.at(o['from'], duration), _t1=ctx.at(o['to'], duration)) for o in ctx.tl['overlays']]
+    caps = chunks(align)
+    out = Path(output).resolve()
+    require(out.is_relative_to(ROOT / 'exports') and out.suffix == '.mp4', 'Use exports/<name>.mp4')
+    require(not out.exists(), 'Choose a fresh version')
+    out.parent.mkdir(parents=True, exist_ok=True)
+    draft = host is None
+    reader = HostReader(host)
+    cache = {}
+
+    def source(t):
+        for s in shots:
+            if s['_t0'] <= t < s['_t1']:
+                return s
+        return None
+
+    def draw(s, t, fi):
+        if s is None:
+            return reader.frame(fi)
+        key = id(s)
+        if key in cache:
+            return cache[key]
+        img, settled = T.SHOTS[s['kind']](ctx, s, t - s['_t0'])
+        if settled:
+            cache[key] = img
+        return img
+
+    tmp = out.with_suffix('.video.mp4')
+    enc = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pixel_format', 'rgb24',
+                            '-video_size', f'{T.W}x{T.H}', '-framerate', str(FPS), '-i', 'pipe:0',
+                            '-vf', 'scale=out_color_matrix=bt709,format=yuv420p', '-colorspace', 'bt709',
+                            '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264',
+                            '-preset', 'medium', '-crf', '18', '-g', '50', str(tmp)], stdin=subprocess.PIPE)
+    fade = 0.24
+    for fi in range(frames_total):
+        t = fi / FPS
+        s = source(t)
+        img = draw(s, t, fi)
+        prev = source(t - fade) if t >= fade else s
+        if prev is not s:
+            # crossfade from whatever was on screen just before this cut
+            k = T.ease((t - (s['_t0'] if s else prev['_t1'])) / fade)
+            img = Image.blend(draw(prev, t, fi), img, k)
+        img = img.copy()
+        banner = False
+        for o in overlays:
+            if o['_t0'] <= t < o['_t1']:
+                if o['kind'] == 'lower' and s is None:      # lower thirds ride on the A-roll only
+                    T.lower(img, 1200, o['top'], o.get('bottom'))
+                elif o['kind'] == 'banner':
+                    T.lower(img, 1560, o['text'], None, big=True)
+                    banner = True
+        hide = banner or (s and (s['kind'] == 'endslate' or s.get('banner')))
+        if not hide:
+            cap = next((c for c in caps if c[0] <= t < c[1]), None)
+            if cap:
+                T.caption(img, cap[2].split())
+        if draft:
+            d = ImageDraw.Draw(img)
+            d.text((T.W - 24, 186), 'DRAFT · STILL HOST · NOT FOR RELEASE', font=T.font(22), anchor='ra', fill=T.GOLD)
+        enc.stdin.write(img.tobytes())
+    enc.stdin.close()
+    require(enc.wait() == 0, 'Video encode failed')
+    master = master_filter(narration)
+    pad = f'apad=whole_dur={frames_total / FPS}'
+    subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', str(tmp), '-i', str(narration),
+                    '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-af', f'{master},{pad},aformat=channel_layouts=stereo',
+                    '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', f'{frames_total / FPS:.3f}',
+                    '-movflags', '+faststart', str(out)], check=True)
+    tmp.unlink()
+    caps = [c for c in caps if c[0] < frames_total / FPS]
+    out.with_suffix('.srt').write_text(srt(caps), encoding='utf-8')
+    manifest = dict(
+        created_utc=datetime.now(timezone.utc).isoformat(), file=out.name, sha256=digest(out),
+        status='DRAFT (still host)' if draft else 'candidate', frames=frames_total, fps=FPS,
+        size=[T.W, T.H], narration=dict(file=narration.name, sha256=digest(narration), voice=align.get('voice')),
+        host=dict(file=Path(host).name, sha256=digest(host)) if host else 'still portrait from approved reference',
+        photos={k: digest(v) for k, v in ctx.photo_files.items()},
+        code={str(p.relative_to(ROOT)): digest(p) for p in sorted((ROOT / 'fanfb').glob('*.py'))},
+        fonts={p.name: digest(p) for p in sorted(T.FONTS.glob('*.ttf'))},
+        episode={p.name: digest(p) for p in sorted(ep.glob('*')) if p.suffix in ('.yaml', '.json')},
+        shots=[{k: v for k, v in s.items() if k in ('kind', 'from', 'to', '_t0', '_t1', 'photo', 'photos')} for s in shots],
+        ffmpeg=subprocess.check_output(['ffmpeg', '-version'], text=True).splitlines()[0], cost_usd=0)
+    out.with_suffix('.manifest.json').write_text(json.dumps(manifest, indent=1, default=str) + '\n')
+    return out
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--episode', required=True)
+    p.add_argument('--narration', required=True)
+    p.add_argument('--photos', required=True)
+    p.add_argument('--host')
+    p.add_argument('--output', required=True)
+    p.add_argument('--limit', type=float, help='render only the first N seconds (tests)')
+    a = p.parse_args()
+    print(render(a.episode, a.narration, a.photos, a.output, a.host, a.limit))

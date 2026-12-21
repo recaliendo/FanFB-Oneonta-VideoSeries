@@ -1,0 +1,8 @@
+{
+  "_source": "data/2026 season results (games), Record Book (touchdown records) and snapshot.json; verified by tests/test_timeline.py",
+  "james_high": {"score": "210.78", "week": 5},
+  "td_record": {"james": 16, "record": 17, "holder": "MANZIEL UP !", "record_week": 10, "record_season": 2014},
+  "jay_low": {"score": "58.38", "week": 9, "tds": 0},
+  "lem_w1": {"week": 1, "james": "203.34", "lem": "90.52", "margin": "112.82"},
+  "margin": {"week": 10, "winner": "EZ", "w": "160.22", "loser": "Ricky", "l": "160.20"}
+}

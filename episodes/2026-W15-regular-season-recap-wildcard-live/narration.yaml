@@ -1,0 +1,54 @@
+# Locked Episode 2 dialogue (CODEX_PRODUCTION_PROMPT.md §5), one entry per recorded take.
+# text: caption text, verbatim from the brief (punctuation normalized only).
+# tts:  what the voice engine reads, with numbers and names spelled for pronunciation.
+#       Omit when identical to text.
+# pause: silence after the line, seconds (comedic beats get longer holds).
+schema: 1
+voice_rate_hint: deadpan, flamboyant, unhurried
+lines:
+  - {id: L01, text: "Good evening, Oneonta.", tts: "Good evening, Oh-nee-ON-tuh.", pause: 0.45}
+  - {id: L02, text: "Let's do a regular season recap.", pause: 0.3}
+  - {id: L03, text: "I have the numbers, and frankly, several of you need a refund.", pause: 0.7}
+  - {id: L04, text: "Lyle and EZ went twelve and two.", tts: "Lyle and E Z went twelve and two.", pause: 0.35}
+  - {id: L05, text: "Lyle led the league in scoring against its easiest schedule.", pause: 0.45}
+  - {id: L06, text: "Outstanding numbers.", pause: 0.4}
+  - {id: L07, text: "A lovely little velvet-rope schedule.", pause: 0.8}
+  - {id: L08, text: "Shut up, Lyle.", pause: 2.2}
+  - {id: L09, text: "James posted the season's biggest score: two hundred ten point seven eight.", pause: 0.45}
+  - {id: L10, text: "Sixteen touchdowns in Week Fourteen, one shy of the league record from 2014.", tts: "Sixteen touchdowns in Week Fourteen, one shy of the league record from twenty fourteen.", pause: 0.55}
+  - {id: L11, text: "James, you're not a top team, you're Josh Allen with a dumb team name.", pause: 0.4}
+  - {id: L12, text: "Even Hailee Steinfeld doesn't depend on Josh as much as your roster does.", pause: 0.9}
+  - {id: L13, text: "Jay gave us the lowest points scored week with 58.38 during Week 9...", tts: "Jay gave us the lowest points scored week, with fifty-eight point three eight, during Week Nine...", pause: 0.6}
+  - {id: L14, text: "Somewhere a Florida Man read that box score and said, 'Damn, and I thought my week was bad.'", pause: 0.4}
+  - {id: L15, text: "He'd just been arrested for fighting a mailbox.", pause: 0.9}
+  - {id: L16, text: "Chad had the lowest season total.", pause: 0.35}
+  - {id: L17, text: "Dude's been yanking on the wrong udder all season and wondering why nothing's coming out.", pause: 1.0}
+  - {id: L18, text: "Rabbbb outscored two playoff teams and still only won four games.", tts: "Rab outscored two playoff teams and still only won four games.", pause: 0.4}
+  - {id: L19, text: "That's not bad luck, that's the Ricky Curse.", pause: 0.4}
+  - {id: L20, text: "You put a cocky-ass bet against Ricky in Week 1, and the fantasy gods have been keying your car every Sunday since.", tts: "You put a cocky-ass bet against Ricky in Week One, and the fantasy gods have been keying your car every Sunday since.", pause: 0.8}
+  - {id: L21, text: "LemDaddy faced the toughest schedule and lost eleven.", tts: "Lem Daddy faced the toughest schedule and lost eleven.", pause: 0.35}
+  - {id: L22, text: "James beat him by one hundred twelve point eight two.", pause: 0.9}
+  - {id: L23, text: "And yours truly lost by two hundredths of a point.", pause: 0.4}
+  - {id: L24, text: "The smallest victory margin in league history.", pause: 0.7}
+  - {id: L25, text: "I finally made the record book.", pause: 0.6}
+  - {id: L26, text: "Unfortunately, it was the obituary section.", pause: 1.0}
+  - {id: L27, text: "While Lyle and EZ get pedicures during their bye week…", tts: "While Lyle and E Z get pedicures during their bye week...", pause: 0.35}
+  - {id: L28, text: "two actual playoff matchups are fighting for their lives.", pause: 0.7}
+  - {id: L29, text: "Nick leads Scott by 4.32, but Scott is the 53% favorite, projected to win by 1.89.", tts: "Nick leads Scott by four point three two, but Scott is the fifty-three percent favorite, projected to win by one point eight nine.", pause: 0.45}
+  - {id: L30, text: "Three players left each.", pause: 0.5}
+  - {id: L31, text: "That's not a matchup.", pause: 0.3}
+  - {id: L32, text: "That's a coin flip that's been sitting in traffic on the LIE for three hours, kvetching the whole way.", tts: "That's a coin flip that's been sitting in traffic on the L. I. E. for three hours, kvetching the whole way.", pause: 0.8}
+  - {id: L33, text: "And Scott has Mahomes on Monday night.", pause: 0.35}
+  - {id: L34, text: "Nick, I'd start saying the Shema now.", tts: "Nick, I'd start saying the Sh'ma now.", pause: 0.5}
+  - {id: L35, text: "Mahomes has broken more hearts in December than a Long Island dentist who said he'd 'definitely call after Hanukkah.'", pause: 1.0}
+  - {id: L36, text: "James leads Jay by 25.9.", tts: "James leads Jay by twenty-five point nine.", pause: 0.3}
+  - {id: L37, text: "Yahoo gives James an 83% chance.", tts: "Yahoo gives James an eighty-three percent chance.", pause: 0.45}
+  - {id: L38, text: "Josh Allen's 42.54 did the heavy lifting again.", tts: "Josh Allen's forty-two point five four did the heavy lifting again.", pause: 0.35}
+  - {id: L39, text: "At this point James should be listing Josh as a dependent on his taxes.", pause: 0.8}
+  - {id: L40, text: "Jay needs Goff and the Vikings defense to pull off a small biblical miracle.", pause: 0.4}
+  - {id: L41, text: "We're talking water into wine, Oneonta booty call into housewife, and Jared Goff not throwing a pick in a big game.", tts: "We're talking water into wine, Oh-nee-ON-tuh booty call into housewife, and Jared Goff not throwing a pick in a big game.", pause: 0.5}
+  - {id: L42, text: "Only one of those has actually happened.", pause: 1.0}
+  - {id: L43, text: "My picks: Scott, reluctantly. James, convincingly. Jay, spiritually.", pause: 0.6}
+  - {id: L44, text: "See you after Round One.", pause: 0.5}
+  - {id: L45, text: "Zero class. Maximum analytics.", pause: 0.45}
+  - {id: L46, text: "And Rabbbb, the curse is still active, motherfucker.", tts: "And Rab, the curse is still active, motherfucker.", pause: 0.3}
