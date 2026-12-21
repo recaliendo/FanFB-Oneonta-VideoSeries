@@ -35,3 +35,9 @@ The full edit is timed to the narration, not to clock time, so a new voice take 
    reads `timeline.yaml` (shots and overlays anchored to lines/words, e.g. `L05@easiest`), draws `fanfb/templates.py` graphics from `snapshot.json` and `graphics.json`, burns captions, masters to −16 LUFS and writes SRT plus a manifest. Without `--host` the export is watermarked DRAFT.
 
 The strength-of-schedule chart is drawn from snapshot.json points against ÷ 14; `tests/test_timeline.py` checks it, the locked dialogue, caption coverage and every graphics fact against the repository data. Photos stay in gitignored `private/photos` with EXIF/GPS stripped; the child in the Ricky archive photo is blurred and desaturated.
+
+### Episode 02 face tracking change for review
+
+Use the [offline landmark worker](FACE_LANDMARKS.md) for the replacement sample. It runs two Google networks on the CPU in an isolated Python environment. A local pipe takes RGB pixels and returns 478 pairs of image coordinates. No image is saved by the worker. Each frame is independent. Reject a missing or ambiguous host and stop on a bad model hash. The worker has no fallback to InsightFace.
+
+The two generated patches change the LivePortrait crop seed and LatentSync alignment inputs. Existing LivePortrait motion, its 203-point refinement, LatentSync synthesis and mouth restoration remain separate stages. The private Windows compositing and QA scripts must use the same worker. Keep the full render on hold for review of the replacement sample.
