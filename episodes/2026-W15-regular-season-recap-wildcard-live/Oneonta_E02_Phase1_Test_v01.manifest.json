@@ -1,0 +1,43 @@
+{
+  "created_utc": "2026-12-21T00:46:00.503674+00:00",
+  "title": "Episode 2: 2026-27 Recap and Wildcard Status Update",
+  "status": "Phase 1 excerpt only",
+  "backend": "local",
+  "render": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "frames": 475,
+    "crf": 17
+  },
+  "file": "Oneonta_E02_Phase1_Test_v01.mp4",
+  "sha256": "a3918e892da6928ed14119bae8815e8513689afda59cb90e2c2367abc3822643",
+  "srt_sha256": "a07472845c0ff76e096cce6c1acc6699f0ba72d5ef171faaee2ea1023b470f83",
+  "prepared_audio_sha256": "0a35cfb99b91e3f02439e58fd6c915cf44d6271670ca48aa81d732db971d14f4",
+  "voice": "scratch",
+  "config": "episodes/2026-W15-regular-season-recap-wildcard-live/episode.yaml",
+  "inputs": {
+    "episodes/2026-W15-regular-season-recap-wildcard-live/script.md": "e092b73d7126b7bbd28d98c02e9739157480851a41c2b37aa9dbbac0eade0f55",
+    "episodes/2026-W15-regular-season-recap-wildcard-live/assets.json": "739fdfb613c7f62c9e9ab4ef7863e64df828c245aea0f2a699778be3f7c417ab",
+    "episodes/2026-W15-regular-season-recap-wildcard-live/snapshot.json": "07ac697007de8ae118a412f40dfe90e40a63fac3645b1825cb96061fac87de8c",
+    "episodes/2026-W15-regular-season-recap-wildcard-live/episode.yaml": "eda5812159bf2e6bc3ed9691f18bf1950ee8524ff90e3802bfb82e6e6b6b38a0",
+    "private/Lyle(2).webp": "ac309654584000bf4e0a6c2c4d178e923543ae830b0fa90c73a2c9e28d15a113",
+    "private/Oneonta_Episode_2_Lyle_Strength_of_Schedule.png": "3df2245e58a4e8869a25f08cc3e9b47194118ac5fe111d0e929bb197d556d901",
+    "assets/references/Oneonta_Playoffs_Ricky_Flamboyant_Edition.mp4": "a5e9455ed6d0be19f8ee0c6fcf2f0ce5ce5c6fc50bda00f8e8fd581eaf99948f",
+    "assets/references/Shut_Up_Lyle_Corrected.mp4": "7304e7c3080c85b57e79c654bc931c590f9dec81de872f3f3059c3065783f7ed",
+    "fanfb/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fanfb/alignment.py": "eaa5da9c626e51cd1b611760ee05b8734cbba171a103a8004c97d9e9778ed08d",
+    "fanfb/composite.py": "56e64d33fe5209ed235e230a0cb5303af4f801520cabd576480a48331dede305",
+    "fanfb/config.py": "310c4d0b31ababbca6d85d57f0daa70927a48c194c83c478e8ee1b931a4ec38f",
+    "fanfb/performance.py": "0e66df647046e0b6f3cc77c00ed1d708c9aa4ee0f44a055bf5175535fedd1020",
+    "fanfb/qa.py": "9af13f7dbe9a1255fb5cf6b7f802e3478dce0b701be7271ba7108bceab5f67db",
+    "fanfb/render.py": "999cad2a456fbf26632200889e5a2a78348df97b969498d7e34dba07d029d1fa",
+    "fanfb/voice.py": "198e4a42c8e4db9d670a80dfae5b46c3f152e36e87e6ba13283354edc43b44f2"
+  },
+  "fonts": {
+    "DejaVuSerifCondensed-Bold.ttf": "4793af5cf383f3d4a1b86ca8d030a29de0d2c73b3e0f2d6b0b13e7b5d846a06f",
+    "DejaVuSans-Bold.ttf": "a4c5bc453ca281d90ea079e596da7ae0dfeb5777497c29ec254e76d97ff6f890"
+  },
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "cost_usd": 0
+}

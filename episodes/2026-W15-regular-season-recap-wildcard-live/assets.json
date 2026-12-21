@@ -1,0 +1,34 @@
+{
+  "host": {
+    "path": "assets/references/Shut_Up_Lyle_Corrected.mp4",
+    "sha256": "7304e7c3080c85b57e79c654bc931c590f9dec81de872f3f3059c3065783f7ed"
+  },
+  "greeting": {
+    "path": "assets/references/Oneonta_Playoffs_Ricky_Flamboyant_Edition.mp4",
+    "sha256": "a5e9455ed6d0be19f8ee0c6fcf2f0ce5ce5c6fc50bda00f8e8fd581eaf99948f"
+  },
+  "Chad": {
+    "path": "private/Chad(1).webp",
+    "sha256": "70c74a24f4778d0af126bd5adb6ddce602e9a2675df8e1b5cb837381b44b13e0"
+  },
+  "EZ": {
+    "path": "private/EZ(2).webp",
+    "sha256": "879720ae57bc65490b1e2092c9c7416bc4c042bb457d0666420ce53bebd09121"
+  },
+  "Lyle": {
+    "path": "private/Lyle(2).webp",
+    "sha256": "ac309654584000bf4e0a6c2c4d178e923543ae830b0fa90c73a2c9e28d15a113"
+  },
+  "chart": {
+    "path": "private/Oneonta_Episode_2_Lyle_Strength_of_Schedule.png",
+    "sha256": "3df2245e58a4e8869a25f08cc3e9b47194118ac5fe111d0e929bb197d556d901"
+  },
+  "Rabbbb": {
+    "path": "private/Rabbbb 2.webp",
+    "sha256": "01a9daeda1436bfbeac42b5b7c9f6fdc0776dffe6b43535c6d1f9e6a8bae2305"
+  },
+  "Ricky": {
+    "path": "private/Ricky(1).webp",
+    "sha256": "30bf410392f04383d8cd4abde31fbf7faf99a7a40711ab0c559cc2b191aac19f"
+  }
+}

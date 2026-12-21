@@ -29,3 +29,22 @@ The repository is public. Richard explicitly approved publication of the two nam
 ## Renderer status
 
 Read the [architecture and recovery audit](docs/ARCHITECTURE.md) and [runtime requirements](docs/DEPENDENCIES.md). Run `python scripts/smoke.py` to verify the local CPU encoder with a generated two-second fixture. Phase 0 passed. Episode 2 remains in production. Original photos, consent records, voice samples and new renders stay private.
+
+### Episode 2 • Phase 1 test
+
+From the root on [supported Linux](docs/DEPENDENCIES.md), create a virtual environment and use its Python. The first three checks use only committed files.
+
+```sh
+python -m pip install -r requirements.lock
+python scripts/smoke.py
+python -m unittest discover -s tests -v
+```
+
+For the private excerpt, place the original schedule PNG and Lyle(2).webp at the exact paths listed in [assets.json](episodes/2026-W15-regular-season-recap-wildcard-live/assets.json). The files are matched by SHA-256. No photo uploads are needed. Run `sh scripts/phase1.sh v02` with a fresh version, or invoke the CLI directly.
+
+```sh
+python -m fanfb.render --config episodes/2026-W15-regular-season-recap-wildcard-live/episode.yaml --backend local --output exports/Oneonta_E02_Phase1_Test_v02.mp4
+python -m fanfb.qa --manifest exports/Oneonta_E02_Phase1_Test_v02.manifest.json
+```
+
+The [episode folder](episodes/2026-W15-regular-season-recap-wildcard-live/) includes all ten locked scenes, editorial cues and the archived Week 15 snapshot. The 19-second test exercises two scenes with scratch narration. Host performance and release QA remain open.

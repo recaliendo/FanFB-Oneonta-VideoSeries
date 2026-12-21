@@ -1,0 +1,138 @@
+{
+  "source": "Owner-supplied Yahoo Week 15 update, later matchup strip. See CODEX_PRODUCTION_PROMPT.md §6.",
+  "date": "2026-12-20",
+  "timezone": "America/New_York",
+  "status": "archived in progress",
+  "weeks": 14,
+  "teams": [
+    {
+      "seed": 1,
+      "name": "Lyle",
+      "team": "Baby Got Dak",
+      "record": "12-2-0",
+      "pf": "2208.66",
+      "pa": "1772.02"
+    },
+    {
+      "seed": 2,
+      "name": "EZ",
+      "team": "Welcome2thadick",
+      "record": "12-2-0",
+      "pf": "2191.60",
+      "pa": "1880.16"
+    },
+    {
+      "seed": 3,
+      "name": "James",
+      "team": "Make Allen Great Again",
+      "record": "10-4-0",
+      "pf": "2183.16",
+      "pa": "1838.84"
+    },
+    {
+      "seed": 4,
+      "name": "Scott",
+      "team": "The Tee'd Up Cook",
+      "record": "7-7-0",
+      "pf": "2055.44",
+      "pa": "1941.18"
+    },
+    {
+      "seed": 5,
+      "name": "Nick",
+      "team": "I HATE LEMBO",
+      "record": "7-7-0",
+      "pf": "1875.62",
+      "pa": "1974.82"
+    },
+    {
+      "seed": 6,
+      "name": "Jay",
+      "team": "Jack n' Goff",
+      "record": "6-8-0",
+      "pf": "1876.56",
+      "pa": "2067.92"
+    },
+    {
+      "seed": 7,
+      "name": "Ricky",
+      "team": "PlayoffRetardant",
+      "record": "5-9-0",
+      "pf": "1766.30",
+      "pa": "2045.28"
+    },
+    {
+      "seed": 8,
+      "name": "Rabbbb",
+      "team": "Air BnB Hooker",
+      "record": "4-10-0",
+      "pf": "1912.78",
+      "pa": "2038.44"
+    },
+    {
+      "seed": 9,
+      "name": "Chad",
+      "team": "AllAboutTheBenjamins",
+      "record": "4-10-0",
+      "pf": "1651.00",
+      "pa": "1857.98"
+    },
+    {
+      "seed": 10,
+      "name": "LemDaddy",
+      "team": "Gay for MAYE!",
+      "record": "3-11-0",
+      "pf": "1764.76",
+      "pa": "2069.24"
+    }
+  ],
+  "wildcard": [
+    {
+      "name": "Nick",
+      "actual": "97.70",
+      "projection": "130.94",
+      "odds": 47,
+      "remaining": [
+        "St. Brown",
+        "Lamb",
+        "Jones Sr."
+      ]
+    },
+    {
+      "name": "Scott",
+      "actual": "93.38",
+      "projection": "132.83",
+      "odds": 53,
+      "remaining": [
+        "Mahomes",
+        "Williams",
+        "Coleman"
+      ]
+    },
+    {
+      "name": "James",
+      "actual": "140.94",
+      "projection": "164.34",
+      "odds": 83,
+      "remaining": [
+        "Jefferson",
+        "Bowers"
+      ]
+    },
+    {
+      "name": "Jay",
+      "actual": "115.04",
+      "projection": "143.75",
+      "odds": 17,
+      "remaining": [
+        "Goff",
+        "Vikings D/ST"
+      ]
+    }
+  ],
+  "allen": "42.54",
+  "picks": [
+    "Scott",
+    "James"
+  ]
+}

@@ -11,3 +11,15 @@ Reproduce the CPU gate with `python scripts/smoke.py` from the root. Two indepen
 ## Source boundaries
 
 Use only Ricky’s own authorized performance for the host. Private consent documentation stays with the owner. Authorization covers the two published references and approved production text. New raw images, training, cloning, third-party uploads, paid processing and publishing exports require applicable separate clearance. Keep local inputs under private/ and drafts under exports/. No such remote processing ran. Preserve the original season tables and mark the later Week 15 projections as a dated in-progress snapshot.
+
+## Phase 1 · parameterized compositor
+
+Run from the repository root. The proof is a montage of the greeting and scene 2. The other scenes are source material for later work. The YAML references the full approved dialogue, a snapshot, keyed source checksums, frame ranges, colors and speech cues. All cuts are half-open frame ranges. The 25 fps timeline uses 1,920 audio samples per frame.
+
+- fanfb.config validates repository paths, selected inputs and sample data. The 70 results and playoff arithmetic have independent regression tests.
+- fanfb.voice assembles the scratch WAV from original archive audio and temporary Flite speech, then supplies two-pass loudnorm settings. To exercise private locked audio, set voice.mode to wav, supply voice.wav and voice.sha256, and conform the proof timings to exactly that many samples. Use an authorized PCM recording. A new WAV does not generate a new speaking face.
+- fanfb.alignment exports the manually timed proof captions. No automated word alignment has run.
+- fanfb.performance decodes the original archived reaction at playback speed. This adapter cannot synthesize speech or qualify the presenter.
+- fanfb.composite draws proof cards and uses FFmpeg to fit original stills. fanfb.render streams frames to FFmpeg, writes a sidecar SRT and records hashes. fanfb.qa verifies the manifest against the matching source checkout and export directory, then tests packet timestamps, decode, seeking and mastered audio.
+
+Use a new output version for each run. The renderer rejects release mode. Do not use the proof as an approved master.
