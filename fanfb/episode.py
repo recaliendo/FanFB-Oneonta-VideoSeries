@@ -4,7 +4,8 @@
       --photos private/photos [--host private/host/host.mp4] --output exports/<name>.mp4
 
 --narration must have its .align.json beside it (fanfb.narration writes both).
---host is the lip-synced presenter video rendered against that exact narration WAV.
+--host is the presenter video aligned to that exact narration WAV.
+Use --host-source camera for real, unmodified footage of the recorded speaker.
 Without --host the A-roll is the approved still portrait and the export is marked DRAFT.
 """
 import argparse
@@ -29,7 +30,8 @@ STILL_REF = ROOT / 'assets/references/Oneonta_Playoffs_Ricky_Flamboyant_Edition.
 
 
 class Ctx:
-    def __init__(self, ep, photos, align):
+    def __init__(self, ep, photos, align, host_source="synthetic"):
+        self.disclosures = T.host_labels(host_source, align.get("voice"))
         self.data = json.loads((ep / 'snapshot.json').read_text(encoding='utf-8'))
         self.facts = json.loads((ep / 'graphics.json').read_text(encoding='utf-8'))
         self.tl = yaml.safe_load((ep / 'timeline.yaml').read_text(encoding='utf-8'))
@@ -190,11 +192,12 @@ class HostReader:
         return self.cur
 
 
-def render(episode, narration, photos, output, host=None, limit=None):
+def render(episode, narration, photos, output, host=None, limit=None, host_source="synthetic"):
+    require(host_source != "camera" or host, "Camera footage requires a host video")
     ep = Path(episode)
     narration = Path(narration)
     align = json.loads(narration.with_suffix('.align.json').read_text(encoding='utf-8'))
-    ctx = Ctx(ep, photos, align)
+    ctx = Ctx(ep, photos, align, host_source)
     duration = align['duration'] + 2.6          # end slate tail after the last line
     ctx.duration = duration
     frames_total = round(duration * FPS)
@@ -270,7 +273,7 @@ def render(episode, narration, photos, output, host=None, limit=None):
             top, bottom = (active['top'], active.get('bottom')) if active else ctx.tl['default_lower']
             T.lower(img, 1200, top, bottom)
             T.rail(img)
-            T.disclosure(img)
+            T.disclosure(img, ctx.disclosures[0])
         for o in overlays:
             if o['_t0'] <= t < o['_t1']:
                 if o['kind'] == 'lower':
@@ -302,7 +305,8 @@ def render(episode, narration, photos, output, host=None, limit=None):
         created_utc=datetime.now(timezone.utc).isoformat(), file=out.name, sha256=digest(out),
         status='DRAFT (still host)' if draft else ('preview' if limit else 'candidate'), frames=frames_total, fps=FPS,
         size=[T.W, T.H], narration=dict(file=narration.name, sha256=digest(narration), voice=align.get('voice')),
-        host=dict(file=Path(host).name, sha256=digest(host)) if host else 'still portrait from approved reference',
+        host=dict(file=Path(host).name, sha256=digest(host), source=host_source) if host else 'still portrait from approved reference',
+        disclosures=ctx.disclosures,
         photos={k: digest(v) for k, v in ctx.photo_files.items()},
         code={str(p.relative_to(ROOT)): digest(p) for p in sorted((ROOT / 'fanfb').glob('*.py'))},
         fonts={p.name: digest(p) for p in sorted(T.FONTS.glob('*.ttf'))},
@@ -319,7 +323,9 @@ if __name__ == '__main__':
     p.add_argument('--narration', required=True)
     p.add_argument('--photos', required=True)
     p.add_argument('--host')
+    p.add_argument('--host-source', choices=('synthetic', 'camera'), default='synthetic',
+                   help='Choose camera only for genuine footage of the recorded speaker')
     p.add_argument('--output', required=True)
     p.add_argument('--limit', type=float, help='render only the first N seconds (tests)')
     a = p.parse_args()
-    print(render(a.episode, a.narration, a.photos, a.output, a.host, a.limit))
+    print(render(a.episode, a.narration, a.photos, a.output, a.host, a.limit, a.host_source))
