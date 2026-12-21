@@ -219,6 +219,7 @@ def render(episode, narration, photos, output, host=None, limit=None):
             top, bottom = (active['top'], active.get('bottom')) if active else ctx.tl['default_lower']
             T.lower(img, 1200, top, bottom)
             T.rail(img)
+            T.disclosure(img)
         for o in overlays:
             if o['_t0'] <= t < o['_t1']:
                 if o['kind'] == 'lower':

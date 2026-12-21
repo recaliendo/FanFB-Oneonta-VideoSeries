@@ -419,6 +419,7 @@ def endslate(ctx, s, t):
     img.paste(im, ((W - im.width) // 2, 140))
     text(img, (540, 1610), 'NEXT UPDATE', 40, IVORY)
     text(img, (540, 1700), 'END OF PLAYOFF ROUND 1', 58, GOLD, True)
+    text(img, (540, 1800), DISCLOSURE_FULL, 24, IVORY, False, 920)
     return img, True
 
 
@@ -435,6 +436,19 @@ def lower(img, y, top, bottom, big=False):
         text(img, (54, y + 85), top, 62, IVORY, True, 970, 'lm')
         if bottom:
             text(img, (54, y + 160), bottom, 38, GOLD, False, 970, 'lm')
+
+
+DISCLOSURE = 'AI-GENERATED VOICE & LIKENESS  ·  SATIRE'
+DISCLOSURE_FULL = "Host voice and likeness are AI-generated with the host's consent. Satire."
+
+
+def disclosure(img):
+    """Synthetic-media label, shown whenever the AI host is on screen."""
+    d = ImageDraw.Draw(img)
+    f = font(24)
+    w = d.textlength(DISCLOSURE, font=f)
+    d.rounded_rectangle((24, 24, 24 + w + 32, 70), 10, fill=NAVY, outline=GOLD, width=2)
+    d.text((40, 47), DISCLOSURE, font=f, anchor='lm', fill=IVORY)
 
 
 def rail(img):
