@@ -9,6 +9,12 @@
 
 Historical episode timestamps and editable render source for these reference files are not part of the supplied materials. Do not infer them.
 
+## Episode 2 — v06 private review
+
+Week 15 results and Week 16 preview, December 23, 2026 editorial snapshot. The private picture review runs 4:31.52 at 25 fps. New voice pickups and final performance review remain outstanding. This edit is incomplete.
+
+[Timeline and caption checks](../fanfb/review_timeline.py) use a continuous frame clock while allowing deleted shot IDs. [Synthetic tests](../tests/test_review_timeline.py) cover safe wrapping, exact margins, timing and dialogue preservation. The script, recordings, pictures, edit manifest, playback checks and render remain private.
+
 ## 2026 data snapshots
 
 | Date | Scope | File | Status |
